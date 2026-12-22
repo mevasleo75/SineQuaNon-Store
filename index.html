@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sine Qua Non Store | Joyería & Accesorios de Lujo</title>
+    <!-- Favicon (Sustituye por tu logo circular) -->
+    <link rel="icon" type="image/png" href="logo-sinequanon.png">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome para iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --navy: #0E1B2E;
+            --cream: #FAF7F2;
+            --gold: #C5A059;
+            --gold-light: #DFD3BF;
+            --dark: #1A1A1A;
+            --whatsapp: #25D366;
+            --whatsapp-dark: #128C7E;
+            --white: #FFFFFF;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        body {
+            background-color: var(--cream);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        /* Top Bar */
+        .top-bar {
+            background-color: var(--navy);
+            color: var(--white);
+            text-align: center;
+            padding: 8px 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            letter-spacing: 0.05em;
+        }
+        .top-bar a {
+            color: var(--gold-light);
+            text-decoration: none;
+            margin-left: 8px;
+            font-weight: 600;
+        }
+
+        /* Header & Nav */
+        header {
+            background-color: var(--white);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 12px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            gap: 12px;
+        }
+
+        .logo-img {
+            height: 52px;
+            width: auto;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .logo-text {
+            font-family: 'Cinzel', serif;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .brand-name {
+            font-size: 1.15rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            color: var(--navy);
+        }
+
+        .brand-sub {
+            font-size: 0.65rem;
+            letter-spacing: 0.2em;
+            color: var(--gold);
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 24px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--navy);
+            font-weight: 500;
+            font-size: 0.9rem;
+            letter-spacing: 0.05em;
+            transition: var(--transition);
+        }
+
+        nav a:hover {
+            color: var(--gold);
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .icon-btn {
+            color: var(--navy);
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .icon-btn:hover {
+            color: var(--gold);
+        }
+
+        .btn-whatsapp-header {
+            background-color: var(--white);
+            border: 1px solid #DCD3C5;
+            color: var(--navy);
+            padding: 8px 16px;
+            border-radius: 25px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .btn-whatsapp-header i {
+            color: var(--whatsapp);
+            font-size: 1.05rem;
+        }
+
+        .btn-whatsapp-header:hover {
+            border-color: var(--whatsapp);
+            background-color: rgba(37, 211, 102, 0.05);
+        }
+
+        /* Hero Banner */
+        .hero {
+            max-width: 1280px;
+            margin: 24px auto;
+            background: linear-gradient(135deg, #F5EFE6 0%, #FFFFFF 100%);
+            border-radius: 12px;
+            overflow: hidden;
+            display: grid;
+            grid-template-columns: 1fr 1.1fr;
+            min-height: 500px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+        }
+
+        .hero-content {
+            padding: 60px 48px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .hero-tag {
+            font-family: 'Cinzel', serif;
+            font-size: 1rem;
+            color: var(--gold);
+            font-weight: 600;
+            letter-spacing: 0.15em;
+            margin-bottom: 12px;
+        }
+
+        .hero h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 2.8rem;
+            font-weight: 700;
+            color: var(--navy);
+            line-height: 1.2;
+            margin-bottom: 16px;
+        }
+
+        .hero p {
+            font-size: 1rem;
+            color: #555;
+            margin-bottom: 32px;
+            max-width: 480px;
+            font-weight: 300;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background-color: var(--navy);
+            color: var(--white);
+            text-decoration: none;
+            padding: 14px 28px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            letter-spacing: 0.05em;
+            transition: var(--transition);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--gold);
+        }
+
+        .btn-secondary-wa {
+            background-color: transparent;
+            border: 1px solid var(--navy);
+            color: var(--navy);
+            text-decoration: none;
+            padding: 14px 28px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            letter-spacing: 0.05em;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: var(--transition);
+        }
+
+        .btn-secondary-wa i {
+            color: var(--whatsapp);
+            font-size: 1.2rem;
+        }
+
+        .btn-secondary-wa:hover {
+            border-color: var(--whatsapp);
+            background-color: rgba(37, 211, 102, 0.05);
+        }
+
+        .hero-image {
+            background-image: url('https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?q=80&w=1200'); /* Imagen de joyería fina */
+            background-size: cover;
+            background-position: center;
+        }
+
+        /* Value Props Bar */
+        .props-bar {
+            max-width: 1280px;
+            margin: 0 auto 40px auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            padding: 0 24px;
+        }
+
+        .prop-item {
+            background-color: var(--white);
+            padding: 20px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--navy);
+        }
+
+        .prop-item i {
+            color: var(--gold);
+            font-size: 1.2rem;
+        }
+
+        .prop-item a {
+            color: var(--navy);
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .prop-item a:hover {
+            color: var(--whatsapp);
+        }
+
+        /* Products Section */
+        .section-products {
+            max-width: 1280px;
+            margin: 0 auto 60px auto;
+            padding: 0 24px;
+        }
+
+        .section-title {
+            font-family: 'Cinzel', serif;
+            font-size: 1.8rem;
+            color: var(--navy);
+            text-align: center;
+            margin-bottom: 36px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 50px;
+            height: 2px;
+            background-color: var(--gold);
+            margin: 10px auto 0 auto;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 24px;
+        }
+
+        .product-card {
+            background-color: var(--white);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.07);
+        }
+
+        .product-img-wrapper {
+            position: relative;
+            padding-top: 100%; /* 1:1 Aspect Ratio */
+            background-color: #fcfbf9;
+            overflow: hidden;
+        }
+
+        .product-img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .product-card:hover .product-img {
+            transform: scale(1.05);
+        }
+
+        .product-info {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .product-name {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--navy);
+            margin-bottom: 8px;
+            min-height: 44px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .product-price {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--gold);
+            margin-bottom: 16px;
+        }
+
+        .btn-order-wa {
+            background-color: #25D366;
+            color: var(--white);
+            text-decoration: none;
+            padding: 10px;
+            border-radius: 25px;
+            text-align: center;
+            font-weight: 600;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: var(--transition);
+            margin-top: auto;
+        }
+
+        .btn-order-wa:hover {
+            background-color: var(--whatsapp-dark);
+        }
+
+        /* Floating WhatsApp Badge */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            background-color: #25D366;
+            color: var(--white);
+            border-radius: 50px;
+            padding: 12px 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 4px 16px rgba(37, 211, 102, 0.4);
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 600;
+            z-index: 9999;
+            transition: var(--transition);
+        }
+
+        .whatsapp-float i {
+            font-size: 1.4rem;
+        }
+
+        .whatsapp-float:hover {
+            background-color: var(--whatsapp-dark);
+            transform: scale(1.03);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--navy);
+            color: var(--white);
+            padding: 40px 24px 20px 24px;
+        }
+
+        .footer-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 40px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            padding-bottom: 30px;
+            margin-bottom: 20px;
+        }
+
+        .footer-col h4 {
+            font-family: 'Cinzel', serif;
+            font-size: 1.1rem;
+            color: var(--gold-light);
+            margin-bottom: 16px;
+            letter-spacing: 0.05em;
+        }
+
+        .footer-col p {
+            font-size: 0.85rem;
+            color: #b0bac5;
+            margin-bottom: 12px;
+        }
+
+        .footer-col a {
+            color: #b0bac5;
+            text-decoration: none;
+            font-size: 0.85rem;
+            transition: var(--transition);
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .footer-col a:hover {
+            color: var(--gold);
+        }
+
+        .footer-col .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+            color: #b0bac5;
+            font-size: 0.85rem;
+        }
+
+        .footer-col .contact-item i {
+            color: var(--gold);
+        }
+
+        .footer-bottom {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.75rem;
+            color: #7b8896;
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .hero {
+                grid-template-columns: 1fr;
+            }
+            .hero-image {
+                height: 300px;
+            }
+            .props-bar {
+                grid-template-columns: 1fr;
+            }
+            .footer-container {
+                grid-template-columns: 1fr;
+                gap: 24px;
+            }
+            nav {
+                display: none; /* En móvil se puede añadir menú hamburguesa */
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Barra Superior -->
+    <div class="top-bar">
+        ✨ Envíos a todo Chile | Pedidos y Consultas por WhatsApp: 
+        <a href="https://wa.me/56920074712" target="_blank">+56 9 2007 4712</a>
+    </div>
+
+    <!-- Encabezado / Navegación -->
+    <header>
+        <div class="header-container">
+            <a href="#" class="logo-container">
+                <!-- LOGO: Reemplaza con la ruta de tu imagen de logo (ej. logo.png) -->
+                <img src="logo-sinequanon.png" alt="Sine Qua Non Store Logo" class="logo-img">
+                <div class="logo-text">
+                    <span class="brand-name">SINE QUA NON</span>
+                    <span class="brand-sub">STORE</span>
+                </div>
+            </a>
+
+            <nav>
+                <ul>
+                    <li><a href="#">Inicio</a></li>
+                    <li><a href="#">Nueva Colección</a></li>
+                    <li><a href="#">Joyas</a></li>
+                    <li><a href="#">Accesorios</a></li>
+                    <li><a href="#">Relojes</a></li>
+                    <li><a href="#">Contacto</a></li>
+                </ul>
+            </nav>
+
+            <div class="header-actions">
+                <span class="icon-btn"><i class="fa-solid fa-magnifying-glass"></i></span>
+                <span class="icon-btn"><i class="fa-regular fa-heart"></i></span>
+                <span class="icon-btn"><i class="fa-solid fa-bag-shopping"></i></span>
+                <a href="https://wa.me/56920074712" target="_blank" class="btn-whatsapp-header">
+                    <i class="fa-brands fa-whatsapp"></i> +56 9 2007 4712
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Sección Hero -->
+    <section class="hero">
+        <div class="hero-content">
+            <span class="hero-tag">SINE QUA NON STORE</span>
+            <h1>Elegancia Atemporal</h1>
+            <p>Nueva colección de joyería y accesorios de lujo. Piezas exclusivas diseñadas para perdurar en el tiempo, con atención directa y despacho a todo Chile.</p>
+            <div class="hero-buttons">
+                <a href="#" class="btn-primary">Ver Colección</a>
+                <a href="https://wa.me/56920074712" target="_blank" class="btn-secondary-wa">
+                    <i class="fa-brands fa-whatsapp"></i> Pedir por WhatsApp
+                </a>
+            </div>
+        </div>
+        <div class="hero-image"></div>
+    </section>
+
+    <!-- Barra de Beneficios -->
+    <div class="props-bar">
+        <div class="prop-item">
+            <i class="fa-solid fa-truck-fast"></i>
+            <span>📦 Despacho a todo Chile</span>
+        </div>
+        <div class="prop-item">
+            <i class="fa-brands fa-whatsapp"></i>
+            <span>WhatsApp: <a href="https://wa.me/56920074712" target="_blank">+56 9 2007 4712</a></span>
+        </div>
+        <div class="prop-item">
+            <i class="fa-solid fa-credit-card"></i>
+            <span>💳 Pago Seguro Webpay / Transferencia</span>
+        </div>
+    </div>
+
+    <!-- Productos Destacados -->
+    <section class="section-products">
+        <h2 class="section-title">Productos Destacados</h2>
+        <div class="products-grid">
+            <!-- Producto 1 -->
+            <div class="product-card">
+                <div class="product-img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?q=80&w=600" alt="Anillo Entrelazado" class="product-img">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-name">Anillo Entrelazado Plata & Oro Rosa</h3>
+                    <div class="product-price">$42.990 CLP</div>
+                    <a href="https://wa.me/56920074712?text=Hola!%20Me%20interesa%20el%20Anillo%20Entrelazado%20Plata%20y%20Oro%20Rosa" target="_blank" class="btn-order-wa">
+                        <i class="fa-brands fa-whatsapp"></i> Pedir por WhatsApp
+                    </a>
+                </div>
+            </div>
+
+            <!-- Producto 2 -->
+            <div class="product-card">
+                <div class="product-img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?q=80&w=600" alt="Collar Cadena Esencial" class="product-img">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-name">Collar Cadena Esencial Sine Qua Non</h3>
+                    <div class="product-price">$38.900 CLP</div>
+                    <a href="https://wa.me/56920074712?text=Hola!%20Me%20interesa%20el%20Collar%20Cadena%20Esencial%20Sine%20Qua%20Non" target="_blank" class="btn-order-wa">
+                        <i class="fa-brands fa-whatsapp"></i> Pedir por WhatsApp
+                    </a>
+                </div>
+            </div>
+
+            <!-- Producto 3 -->
+            <div class="product-card">
+                <div class="product-img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?q=80&w=600" alt="Pulsera Infinito" class="product-img">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-name">Pulsera Infinito Silver & Rose Gold</h3>
+                    <div class="product-price">$46.990 CLP</div>
+                    <a href="https://wa.me/56920074712?text=Hola!%20Me%20interesa%20la%20Pulsera%20Infinito%20Silver%20y%20Rose%20Gold" target="_blank" class="btn-order-wa">
+                        <i class="fa-brands fa-whatsapp"></i> Pedir por WhatsApp
+                    </a>
+                </div>
+            </div>
+
+            <!-- Producto 4 -->
+            <div class="product-card">
+                <div class="product-img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1524592094714-0f0654e20314?q=80&w=600" alt="Reloj Elegance" class="product-img">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-name">Reloj Luxury Classic Rose Gold</h3>
+                    <div class="product-price">$78.900 CLP</div>
+                    <a href="https://wa.me/56920074712?text=Hola!%20Me%20interesa%20el%20Reloj%20Luxury%20Classic%20Rose%20Gold" target="_blank" class="btn-order-wa">
+                        <i class="fa-brands fa-whatsapp"></i> Pedir por WhatsApp
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Botón Flotante de WhatsApp -->
+    <a href="https://wa.me/56920074712" target="_blank" class="whatsapp-float">
+        <i class="fa-brands fa-whatsapp"></i> ¡Hola! Escríbenos al WhatsApp +56 9 2007 4712
+    </a>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-col">
+                <h4>SINE QUA NON STORE</h4>
+                <p>Joyas y accesorios de lujo diseñados para ser piezas indispensables de tu día a día.</p>
+                <div class="contact-item">
+                    <i class="fa-brands fa-whatsapp"></i>
+                    <span>+56 9 2007 4712</span>
+                </div>
+                <div class="contact-item">
+                    <i class="fa-solid fa-location-dot"></i>
+                    <span>Santiago, Chile</span>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Colecciones</h4>
+                <a href="#">Joyas de Plata & Oro Rosa</a>
+                <a href="#">Cadenas y Collares</a>
+                <a href="#">Pulseras Exclusivas</a>
+                <a href="#">Relojes Premium</a>
+            </div>
+            <div class="footer-col">
+                <h4>Atención al Cliente</h4>
+                <a href="https://wa.me/56920074712" target="_blank">Consultas por WhatsApp</a>
+                <a href="#">Términos y Condiciones</a>
+                <a href="#">Política de Envíos</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Sine Qua Non Store. Todos los derechos reservados.</p>
+            <p>Santiago, Chile</p>
+        </div>
+    </footer>
+
+</body>
+</html>
