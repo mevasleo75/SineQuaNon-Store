@@ -4,11 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Sine Qua Non Store | Joyería Plata 925 &amp; Colección Urban</title>
-  <link rel="icon" type="image/png" href="img/logo.png" />
+  <link rel="icon" type="image/png" href="icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-  <style>
+  <script type="text/javascript" src="https://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=Rg_BjYndMWNSmjmSvHJep9Qfp21ZrnT3_p1GyZixfM3xkMms169xMtPaf3XwYXj-RIVovjvHS55qGvejpHtNVG31PEHmoP9mSIZAW0LZYH9aCFUAOiA59YJs9TXxw7q3GrIqKYSelMzIZhAGFaY1OXIRK6wF0nlJJa3nBs4ulrqI_bxSdKZDUKor3ZkNe7AYu_qIZ3AmVTq0d0Hr2Pv2WYFX1ek_reCRtqj3hD72n3-naj__mTROCA5xvGJN3IT2C_DGSndm93CyaPJGDbOyj0HxuAaUzLjWo9BNUdGb6-KVajgYry4LeHvd0r1JKyRb" charset="UTF-8"></script><link rel="stylesheet" crossorigin="anonymous" href="https://gc.kis.v2.scr.kaspersky-labs.com/E3E8934C-235A-4B0E-825A-35A08381A191/abn/main.css?attr=aHR0cHM6Ly9jb250cmlidXRpb24udXNlcmNvbnRlbnQuZ29vZ2xlLmNvbS9kb3dubG9hZD9jPUNneGlZWEprWDNOMGIzSmhaMlVTVUJJTmNtVnpjRzl1YzJWZlpHRjBZUm9fQ2pBelptRmtZVE16WWpZell6UmhORFF3TURBd05qWXpOMk5tWlRCbFpHRXlZVEF4WldVNFpXVTFZMk15WkdRM1ptSVNDeElIRUpiWmt2N2VBUmdCJmZpbGVuYW1lPWluZGV4Lmh0bWwmb3BpPTEwMzEzNTA1MA"/><style>
     :root {
       --bg: #FAF9F7;
       --surface: #FFFFFF;
@@ -2025,7 +2025,7 @@
         <svg class="search-ico" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
           <circle cx="11" cy="11" r="8" /><path d="m21 21-4.35-4.35" />
         </svg>
-        <input type="text" id="searchInputDesktop" placeholder="Buscar pulseras, charms, termos, morrales, franelas..." />
+        <input type="text" id="searchInputDesktop" placeholder="Buscar pulseras, clips, charms, termos, morrales, franelas..." />
         <button type="button" class="search-clear-btn" id="clearSearchDesktop" aria-label="Limpiar búsqueda">&times;</button>
       </div>
 
@@ -2060,7 +2060,7 @@
     <div class="collection-tabs" role="tablist" aria-label="Selector de colección">
       <button type="button" class="col-tab active" data-collection="joyeria">Joyería Plata 925</button>
       <button type="button" class="col-tab" data-collection="urban">Colección Urban</button>
-      <button type="button" class="col-tab" data-collection="todas">Ver Todo (20)</button>
+      <button type="button" class="col-tab" data-collection="todas">Ver Todo (57)</button>
     </div>
   </div>
 
@@ -2108,7 +2108,7 @@
     </div>
   </section>
 
-  <!-- 6. CATÁLOGO COMPLETO (20 PRODUCTOS) -->
+  <!-- 6. CATÁLOGO COMPLETO (57 PRODUCTOS) -->
   <main class="catalog-section" id="catalogo">
     <div class="catalog-head">
       <div>
@@ -2279,7 +2279,7 @@
       nombreTienda: 'Sine Qua Non Store',
       telefonoWhatsApp: '56920074712',
       telefonoVisible: '+56 9 2007 4712',
-      logoUrl: 'img/logo.png',
+      logoUrl: 'logo-sinequanon.png',
       moneda: 'US$ ',
       storageKey: 'sqn_hybrid_cart_v1',
       packs: {
@@ -2291,7 +2291,7 @@
           requisitos: { pulsera: 1, separador: 2, charm: 3 },
           meta: {
             pulsera: { categoria: 'Pulseras', titulo: '1 Pulsera', singular: 'pulsera', plural: 'pulseras', paso: '1', cta: 'Elegir pulsera' },
-            separador: { categoria: 'Separadores & Clips', titulo: '2 Separadores', singular: 'separador', plural: 'separadores', paso: '2', cta: 'Elegir separadores' },
+            separador: { categoria: 'Clips', titulo: '2 Clips', singular: 'clip', plural: 'clips', paso: '2', cta: 'Elegir clips' },
             charm: { categoria: 'Charms', titulo: '3 Charms', singular: 'charm', plural: 'charms', paso: '3', cta: 'Elegir charms' }
           }
         },
@@ -2311,22 +2311,23 @@
     };
 
     // =========================================================
-    // 2. CATÁLOGO COMPLETO (20 PRODUCTOS: 8 JOYERÍA + 12 URBAN)
+    // 2. CATÁLOGO COMPLETO (57 PRODUCTOS: 45 JOYERÍA + 12 URBAN)
     // =========================================================
     const PRODUCTOS = [
-      // --- JOYERÍA PLATA 925 (8 productos) ---
+      // --- JOYERÍA PLATA 925: PULSERAS (15) ---
       {
         id: 'pul-01',
         collection: 'joyeria',
-        nombre: 'Pulsera Cadena Serpiente Clásica',
+        nombre: 'Pulsera Broche Lazo Corazones Rosa',
         categoria: 'Pulseras',
         packGrupo: 'joyeria',
         packRol: 'pulsera',
         precio: 19.00,
-        badge: 'Más vendida',
+        badge: 'Nuevo',
         badgeGold: true,
-        descripcion: 'Base en Plata esterlina 925 con broche de barril pulido y estaciones con rosca para distribuir tus charms.',
-        detalles: 'Material: Plata 925 · Broche barril cilíndrico · Compatible con charms y clips estándar.',
+        imagen: 'Images/14.jpg',
+        descripcion: 'Pulsera cadena serpiente en Plata 925 con delicado broche en forma de lazo pulido y tres cristales rosa corte corazón en el centro.',
+        detalles: 'Material: Plata 925 + circones rosa · Compatible con charms y clips estándar.',
         variantLabel: 'Talla',
         variants: ['17 cm', '18 cm', '19 cm', '20 cm'],
         availableVariants: ['20 cm'],
@@ -2336,84 +2337,283 @@
       {
         id: 'pul-02',
         collection: 'joyeria',
-        nombre: 'Pulsera Rígida Broche Corazón Pavé',
+        nombre: 'Pulsera "FOREVER" con Cadena e Infinito',
+        categoria: 'Pulseras',
+        packGrupo: 'joyeria',
+        packRol: 'pulsera',
+        precio: 19.00,
+        badge: 'Más vendida',
+        badgeGold: true,
+        imagen: 'Images/15.jpg',
+        descripcion: 'Pulsera en Plata 925 con broche corazón grabado "FOREVER", cristal central, cadena de seguridad integrada y dije de infinito.',
+        detalles: 'Material: Plata 925 + circón corte corazón · Incluye cadena de seguridad con dije infinito.',
+        variantLabel: 'Talla',
+        variants: ['17 cm', '18 cm', '19 cm', '20 cm'],
+        availableVariants: ['20 cm'],
+        colors: [],
+        tipoSvg: 'pulsera'
+      },
+      {
+        id: 'pul-03',
+        collection: 'joyeria',
+        nombre: 'Pulsera Broche Flor Cristales Celestes',
         categoria: 'Pulseras',
         packGrupo: 'joyeria',
         packRol: 'pulsera',
         precio: 19.00,
         badge: 'Nuevo',
         badgeGold: false,
-        descripcion: 'Aro rígido minimalista en Plata 925 con broche corazón engastado en microcircones.',
-        detalles: 'Material: Plata 925 · Cierre a presión corazón · Ideal para llevar sola o con 3 a 5 charms.',
+        imagen: 'Images/16.jpg',
+        descripcion: 'Pulsera cadena serpiente en Plata 925 con broche en forma de flor engastado en circones blancos, celestes y un punto central azul zafiro.',
+        detalles: 'Material: Plata esterlina 925 + circones cúbicos azules y blancos · Compatible con charms y clips estándar.',
         variantLabel: 'Talla',
-        variants: ['17 cm', '19 cm', '20 cm', '21 cm'],
+        variants: ['17 cm', '18 cm', '19 cm', '20 cm'],
         availableVariants: ['20 cm'],
         colors: [],
-        tipoSvg: 'bangle'
+        tipoSvg: 'pulsera'
       },
       {
-        id: 'cha-01',
+        id: 'pul-04',
         collection: 'joyeria',
-        nombre: 'Charm Corazón Pavé Circones',
-        categoria: 'Charms',
+        nombre: 'Pulsera Broche Concha Marina Pulida',
+        categoria: 'Pulseras',
         packGrupo: 'joyeria',
-        packRol: 'charm',
-        precio: 12.50,
-        badge: 'Plata 925',
+        packRol: 'pulsera',
+        precio: 19.00,
+        badge: 'Minimal',
         badgeGold: false,
-        descripcion: 'Charm esculpido en forma de corazón con brillo sutil de microcircones en todo el contorno.',
-        detalles: 'Material: Plata 925 + circones cúbicos · Tamaño aprox.: 11 mm · Núcleo estándar.',
-        variantLabel: '',
-        variants: [],
+        imagen: 'Images/17.jpg',
+        descripcion: 'Pulsera en Plata 925 con broche esculpido en forma de concha marina de acabado espejo, ideal para un look fresco y elegante.',
+        detalles: 'Material: Plata 925 pulida · Cierre seguro con relieve oceánico · Perfecta para combinar con charms marinos.',
+        variantLabel: 'Talla',
+        variants: ['17 cm', '18 cm', '19 cm', '20 cm'],
+        availableVariants: ['20 cm'],
         colors: [],
-        tipoSvg: 'charm-corazon'
+        tipoSvg: 'pulsera'
       },
       {
-        id: 'cha-02',
+        id: 'pul-05',
         collection: 'joyeria',
-        nombre: 'Charm Colgante Árbol de la Vida',
-        categoria: 'Charms',
+        nombre: 'Pulsera Broche Huellita Pavé',
+        categoria: 'Pulseras',
         packGrupo: 'joyeria',
-        packRol: 'charm',
-        precio: 12.50,
-        badge: 'Favorito',
+        packRol: 'pulsera',
+        precio: 19.00,
+        badge: 'Pet Lover',
         badgeGold: true,
-        descripcion: 'Medallón colgante en nácar cálido con borde bicolor y delicado árbol en baño oro rosa.',
-        detalles: 'Material: Plata 925 con detalle baño oro rosa · Colgante doble argolla.',
-        variantLabel: '',
-        variants: [],
+        imagen: 'Images/18.jpg',
+        descripcion: 'Pulsera cadena serpiente en Plata 925 con broche en forma de huella de mascota cubierto de microcircones blancos brillantes.',
+        detalles: 'Material: Plata 925 + microcircones cúbicos · Estaciones con rosca · Ideal para amantes de los animales.',
+        variantLabel: 'Talla',
+        variants: ['17 cm', '18 cm', '19 cm', '20 cm'],
+        availableVariants: ['20 cm'],
         colors: [],
-        tipoSvg: 'charm-arbol'
+        tipoSvg: 'pulsera'
       },
       {
-        id: 'cha-03',
+        id: 'pul-06',
         collection: 'joyeria',
-        nombre: 'Charm Murano Cristal Azul Noche',
-        categoria: 'Charms',
+        nombre: 'Pulsera Girasoles y Mariquita Colgante',
+        categoria: 'Pulseras',
         packGrupo: 'joyeria',
-        packRol: 'charm',
-        precio: 12.50,
-        badge: '',
+        packRol: 'pulsera',
+        precio: 19.00,
+        badge: 'Primavera',
         badgeGold: false,
-        descripcion: 'Cristal facetado en tono azul profundo que refleja la luz, montado sobre núcleo en Plata 925.',
-        detalles: 'Material: Cristal Murano facetado y plata 925 · Aporta contraste de color a tu pulsera.',
-        variantLabel: '',
-        variants: [],
+        imagen: 'Images/23.jpg',
+        descripcion: 'Pulsera en Plata 925 con broche cilíndrico decorado con girasoles esmaltados y un tierno dije colgante de mariquita roja.',
+        detalles: 'Material: Plata esterlina 925 + esmalte artesanal · Diseño alegre con dije en movimiento.',
+        variantLabel: 'Talla',
+        variants: ['17 cm', '18 cm', '19 cm', '20 cm'],
+        availableVariants: ['20 cm'],
         colors: [],
-        tipoSvg: 'charm-murano'
+        tipoSvg: 'pulsera'
       },
+      {
+        id: 'pul-07',
+        collection: 'joyeria',
+        nombre: 'Pulsera "FOREVER FAMILY" con Cadena e Infinito',
+        categoria: 'Pulseras',
+        packGrupo: 'joyeria',
+        packRol: 'pulsera',
+        precio: 19.00,
+        badge: 'Favorita',
+        badgeGold: true,
+        imagen: 'Images/24.jpg',
+        descripcion: 'Pulsera en Plata 925 con broche circular pavé grabado "FOREVER FAMILY", cadena de seguridad integrada, tope de corazones y dije de infinito.',
+        detalles: 'Material: Plata 925 + microcircones blancos · Incluye cadena de seguridad integrada · Regalo ideal para familia.',
+        variantLabel: 'Talla',
+        variants: ['17 cm', '18 cm', '19 cm', '20 cm'],
+        availableVariants: ['20 cm'],
+        colors: [],
+        tipoSvg: 'pulsera'
+      },
+      {
+        id: 'pul-08',
+        collection: 'joyeria',
+        nombre: 'Pulsera Sol Pavé con Cadena de Estrellas y Luna',
+        categoria: 'Pulseras',
+        packGrupo: 'joyeria',
+        packRol: 'pulsera',
+        precio: 19.00,
+        badge: 'Celestial',
+        badgeGold: true,
+        imagen: 'Images/29.jpg',
+        descripcion: 'Pulsera en Plata 925 con broche circular de sol en microcircones y cadena de seguridad decorada con dijes colgantes de estrellas y media luna.',
+        detalles: 'Material: Plata esterlina 925 + circones cúbicos · Cadena de seguridad integrada con dijes celestiales.',
+        variantLabel: 'Talla',
+        variants: ['17 cm', '18 cm', '19 cm', '20 cm'],
+        availableVariants: ['20 cm'],
+        colors: [],
+        tipoSvg: 'pulsera'
+      },
+      {
+        id: 'pul-09',
+        collection: 'joyeria',
+        nombre: 'Pulsera Broche Doble Corazón Entrelazado',
+        categoria: 'Pulseras',
+        packGrupo: 'joyeria',
+        packRol: 'pulsera',
+        precio: 19.00,
+        badge: 'Clásica',
+        badgeGold: false,
+        imagen: 'Images/35.jpg',
+        descripcion: 'Pulsera cadena serpiente en Plata 925 con broche de dos corazones entrelazados, uno pulido y otro engastado en microcircones blancos.',
+        detalles: 'Material: Plata esterlina 925 + circones cúbicos · Cierre seguro y elegante.',
+        variantLabel: 'Talla',
+        variants: ['17 cm', '18 cm', '19 cm', '20 cm'],
+        availableVariants: ['20 cm'],
+        colors: [],
+        tipoSvg: 'pulsera'
+      },
+      {
+        id: 'pul-10',
+        collection: 'joyeria',
+        nombre: 'Pulsera Broche Corazón Árbol Multicolor',
+        categoria: 'Pulseras',
+        packGrupo: 'joyeria',
+        packRol: 'pulsera',
+        precio: 19.00,
+        badge: 'Favorita',
+        badgeGold: true,
+        imagen: 'Images/37.jpg',
+        descripcion: 'Pulsera en Plata 925 con broche en forma de corazón decorado con el Árbol de la Vida y cristales multicolor en tonos vibrantes.',
+        detalles: 'Material: Plata 925 + circones multicolor · Símbolo de vida, unión y energía.',
+        variantLabel: 'Talla',
+        variants: ['17 cm', '18 cm', '19 cm', '20 cm'],
+        availableVariants: ['20 cm'],
+        colors: [],
+        tipoSvg: 'pulsera'
+      },
+      {
+        id: 'pul-11',
+        collection: 'joyeria',
+        nombre: 'Pulsera Mariposas Lila con Dijes',
+        categoria: 'Pulseras',
+        packGrupo: 'joyeria',
+        packRol: 'pulsera',
+        precio: 19.00,
+        badge: 'Nuevo',
+        badgeGold: false,
+        imagen: 'Images/38.jpg',
+        descripcion: 'Pulsera en Plata 925 con broche cilíndrico de mariposas violetas, detalles rosa y dos pequeñas mariposas colgantes en plata.',
+        detalles: 'Material: Plata 925 + esmalte lila y rosa · Broche barril con dijes en movimiento.',
+        variantLabel: 'Talla',
+        variants: ['17 cm', '18 cm', '19 cm', '20 cm'],
+        availableVariants: ['20 cm'],
+        colors: [],
+        tipoSvg: 'pulsera'
+      },
+      {
+        id: 'pul-12',
+        collection: 'joyeria',
+        nombre: 'Pulsera Candado Corazón Pavé Rosa y Llave',
+        categoria: 'Pulseras',
+        packGrupo: 'joyeria',
+        packRol: 'pulsera',
+        precio: 19.00,
+        badge: 'Romántica',
+        badgeGold: true,
+        imagen: 'Images/39.jpg',
+        descripcion: 'Pulsera en Plata 925 con broche candado de corazón en pavé rosa y blanco, cadena de seguridad y delicado dije de llave.',
+        detalles: 'Material: Plata 925 + circones rosa y blancos · Incluye cadena de seguridad integrada.',
+        variantLabel: 'Talla',
+        variants: ['17 cm', '18 cm', '19 cm', '20 cm'],
+        availableVariants: ['20 cm'],
+        colors: [],
+        tipoSvg: 'pulsera'
+      },
+      {
+        id: 'pul-13',
+        collection: 'joyeria',
+        nombre: 'Pulsera Celestial Luna, Estrellas y Sol',
+        categoria: 'Pulseras',
+        packGrupo: 'joyeria',
+        packRol: 'pulsera',
+        precio: 19.00,
+        badge: 'Celestial',
+        badgeGold: false,
+        imagen: 'Images/41.jpg',
+        descripcion: 'Pulsera en Plata 925 con broche cilíndrico de lunas y estrellas azules, acompañado de un dije colgante de sol con cristales dorados.',
+        detalles: 'Material: Plata 925 + circones azules y amarillos · Inspiración astronómica.',
+        variantLabel: 'Talla',
+        variants: ['17 cm', '18 cm', '19 cm', '20 cm'],
+        availableVariants: ['20 cm'],
+        colors: [],
+        tipoSvg: 'pulsera'
+      },
+      {
+        id: 'pul-14',
+        collection: 'joyeria',
+        nombre: 'Pulsera Brisa Marina Concha y Estrella',
+        categoria: 'Pulseras',
+        packGrupo: 'joyeria',
+        packRol: 'pulsera',
+        precio: 19.00,
+        badge: 'Destacada',
+        badgeGold: true,
+        imagen: 'Images/42.jpg',
+        descripcion: 'Pulsera en Plata 925 con broche de concha marina en circones azules, cadena de seguridad y dije de estrella de mar turquesa.',
+        detalles: 'Material: Plata 925 + circones azules + esmalte turquesa · Cadena de seguridad integrada.',
+        variantLabel: 'Talla',
+        variants: ['17 cm', '18 cm', '19 cm', '20 cm'],
+        availableVariants: ['20 cm'],
+        colors: [],
+        tipoSvg: 'pulsera'
+      },
+      {
+        id: 'pul-15',
+        collection: 'joyeria',
+        nombre: 'Pulsera Viajera Globo Terráqueo y Avión',
+        categoria: 'Pulseras',
+        packGrupo: 'joyeria',
+        packRol: 'pulsera',
+        precio: 19.00,
+        badge: 'Viajera',
+        badgeGold: true,
+        imagen: 'Images/43.jpg',
+        descripcion: 'Pulsera en Plata 925 con broche de globo terráqueo en esmalte azul profundo, cadena de seguridad con pavé y dije de avión.',
+        detalles: 'Material: Plata esterlina 925 + esmalte azul + circones blancos · Ideal para amantes de los viajes.',
+        variantLabel: 'Talla',
+        variants: ['17 cm', '18 cm', '19 cm', '20 cm'],
+        availableVariants: ['20 cm'],
+        colors: [],
+        tipoSvg: 'pulsera'
+      },
+
+      // --- JOYERÍA PLATA 925: CLIPS (17) ---
       {
         id: 'sep-01',
         collection: 'joyeria',
-        nombre: 'Clip Separador "You Are a Gem" Multicolor',
-        categoria: 'Separadores & Clips',
+        nombre: 'Clip "You Are a Gem" Multicolor',
+        categoria: 'Clips',
         packGrupo: 'joyeria',
         packRol: 'separador',
         precio: 8.50,
         badge: 'Con grabado',
         badgeGold: true,
-        imagen: 'Images/clip-you-are-a-gem.png',
-        descripcion: 'Clip separador en Plata 925 pulida con destellos de cristales multicolor en tonos lila, ámbar y celeste, y el mensaje grabado "YOU ARE A GEM" en el lateral.',
+        imagen: 'Images/clip-you-are-a-gem.jpg',
+        descripcion: 'Clip en Plata 925 pulida con destellos de cristales multicolor en tonos lila, ámbar y celeste, y el mensaje grabado "YOU ARE A GEM" en el lateral.',
         detalles: 'Material: Plata esterlina 925 + circones cúbicos multicolor · Grabado lateral "YOU ARE A GEM" · Mantiene tus charms fijos y equilibrados.',
         variantLabel: '',
         variants: [],
@@ -2423,32 +2623,524 @@
       {
         id: 'sep-02',
         collection: 'joyeria',
-        nombre: 'Separador Oro Rosa Minimal',
-        categoria: 'Separadores & Clips',
+        nombre: 'Clip Brisa Marina Cristales Azules',
+        categoria: 'Clips',
         packGrupo: 'joyeria',
         packRol: 'separador',
         precio: 8.50,
-        badge: 'Bicolor',
-        badgeGold: true,
-        descripcion: 'Pieza esbelta con acabado perlado en baño oro rosa para equilibrar e iluminar tu combinación.',
-        detalles: 'Material: Plata 925 con baño oro rosa · Borde granulado estilo milgrain.',
+        badge: 'Nuevo',
+        badgeGold: false,
+        imagen: 'Images/2.jpg',
+        descripcion: 'Clip en Plata 925 con relieves de caracolas marinas y destellos de circones en tonos azul zafiro, celeste y blanco.',
+        detalles: 'Material: Plata 925 + circones cúbicos azules y blancos · Diseño marino en relieve · Fija tus charms con estilo.',
         variantLabel: '',
         variants: [],
         colors: [],
-        tipoSvg: 'separador'
+        tipoSvg: 'clip'
       },
+      {
+        id: 'sep-03',
+        collection: 'joyeria',
+        nombre: 'Clip Abejitas Esmalte Multicolor',
+        categoria: 'Clips',
+        packGrupo: 'joyeria',
+        packRol: 'separador',
+        precio: 8.50,
+        badge: 'Plata 925',
+        badgeGold: true,
+        imagen: 'Images/3.jpg',
+        descripcion: 'Clip en Plata 925 con delicadas abejitas en relieve y detalles de esmalte en tonos amarillo miel, turquesa y lila.',
+        detalles: 'Material: Plata esterlina 925 + esmalte artesanal multicolor · Sello S925 lateral · Aporta color y alegría a tu pulsera.',
+        variantLabel: '',
+        variants: [],
+        colors: [],
+        tipoSvg: 'clip'
+      },
+      {
+        id: 'sep-04',
+        collection: 'joyeria',
+        nombre: 'Clip Noche Estrellada Zafiro',
+        categoria: 'Clips',
+        packGrupo: 'joyeria',
+        packRol: 'separador',
+        precio: 8.50,
+        badge: 'Destacado',
+        badgeGold: false,
+        imagen: 'Images/4.jpg',
+        descripcion: 'Clip en Plata 925 inspirado en el cielo nocturno, con estrellas en relieve, toques dorados y circones azules y blancos.',
+        detalles: 'Material: Plata 925 + circones cúbicos y esmalte amarillo · Sello S925 lateral · Brillo celestial para tu combinación.',
+        variantLabel: '',
+        variants: [],
+        colors: [],
+        tipoSvg: 'clip'
+      },
+      {
+        id: 'sep-05',
+        collection: 'joyeria',
+        nombre: 'Clip Rombos Cristales Multicolor',
+        categoria: 'Clips',
+        packGrupo: 'joyeria',
+        packRol: 'separador',
+        precio: 8.50,
+        badge: 'Nuevo',
+        badgeGold: false,
+        imagen: 'Images/6.jpg',
+        descripcion: 'Clip en Plata 925 con diseño geométrico de rombos, circones centrales en tonos ámbar, rosa y violeta, y destellos blancos laterales.',
+        detalles: 'Material: Plata esterlina 925 + circones cúbicos multicolor · Sello S925 lateral · Fija tus charms con un toque vibrante.',
+        variantLabel: '',
+        variants: [],
+        colors: [],
+        tipoSvg: 'clip'
+      },
+      {
+        id: 'sep-06',
+        collection: 'joyeria',
+        nombre: 'Clip Mariposas Esmalte Pastel',
+        categoria: 'Clips',
+        packGrupo: 'joyeria',
+        packRol: 'separador',
+        precio: 8.50,
+        badge: 'Plata 925',
+        badgeGold: true,
+        imagen: 'Images/8.jpg',
+        descripcion: 'Clip en Plata 925 adornado con mariposas en relieve y delicado esmalte en tonos rosa, lila y celeste.',
+        detalles: 'Material: Plata 925 + esmalte pastel degradado · Sello S925 lateral · Ideal para dar ligereza y color a tu pulsera.',
+        variantLabel: '',
+        variants: [],
+        colors: [],
+        tipoSvg: 'clip'
+      },
+      {
+        id: 'sep-07',
+        collection: 'joyeria',
+        nombre: 'Clip Libélulas Filigrana Brillante',
+        categoria: 'Clips',
+        packGrupo: 'joyeria',
+        packRol: 'separador',
+        precio: 8.50,
+        badge: 'Delicado',
+        badgeGold: false,
+        imagen: 'Images/9.jpg',
+        descripcion: 'Clip en Plata 925 con libélulas de alas caladas en filigrana y circones blancos que aportan un brillo sutil.',
+        detalles: 'Material: Plata esterlina 925 + circones cúbicos transparentes · Acabado en relieve envejecido · Diseño elegante y atemporal.',
+        variantLabel: '',
+        variants: [],
+        colors: [],
+        tipoSvg: 'clip'
+      },
+      {
+        id: 'sep-08',
+        collection: 'joyeria',
+        nombre: 'Clip Doble Cara Sol y Luna',
+        categoria: 'Clips',
+        packGrupo: 'joyeria',
+        packRol: 'separador',
+        precio: 8.50,
+        badge: 'Reversible',
+        badgeGold: true,
+        imagen: 'Images/10.jpg',
+        descripcion: 'Clip esférico en Plata 925 con diseño reversible: luna azul con estrella de circones al frente y sol radiante esmaltado al reverso.',
+        detalles: 'Material: Plata 925 + esmalte azul y naranja + circones blancos · Diseño celestial doble vista.',
+        variantLabel: '',
+        variants: [],
+        colors: [],
+        tipoSvg: 'clip'
+      },
+      {
+        id: 'sep-09',
+        collection: 'joyeria',
+        nombre: 'Clip Pavé Rosa con Corazón Colgante',
+        categoria: 'Clips',
+        packGrupo: 'joyeria',
+        packRol: 'separador',
+        precio: 8.50,
+        badge: 'Favorito',
+        badgeGold: true,
+        imagen: 'Images/11.jpg',
+        descripcion: 'Clip en Plata 925 con doble hilera de circones en tono rosa suave y un delicado dije colgante de corazón.',
+        detalles: 'Material: Plata esterlina 925 + circones rosa · Sello S925 lateral · Combina función de clip con movimiento colgante.',
+        variantLabel: '',
+        variants: [],
+        colors: [],
+        tipoSvg: 'clip'
+      },
+      {
+        id: 'sep-10',
+        collection: 'joyeria',
+        nombre: 'Clip Concha Marina Circones',
+        categoria: 'Clips',
+        packGrupo: 'joyeria',
+        packRol: 'separador',
+        precio: 8.50,
+        badge: 'Nuevo',
+        badgeGold: false,
+        imagen: 'Images/13.jpg',
+        descripcion: 'Clip en Plata 925 con forma de concha marina pulida e incrustaciones de circones blancos brillantes.',
+        detalles: 'Material: Plata 925 pulida + circones cúbicos blancos · Inspiración oceánica minimalista.',
+        variantLabel: '',
+        variants: [],
+        colors: [],
+        tipoSvg: 'clip'
+      },
+      {
+        id: 'sep-11',
+        collection: 'joyeria',
+        nombre: 'Clip Collar Huellitas Multicolor',
+        categoria: 'Clips',
+        packGrupo: 'joyeria',
+        packRol: 'separador',
+        precio: 8.50,
+        badge: 'Pet Lover',
+        badgeGold: true,
+        imagen: 'Images/20.jpg',
+        descripcion: 'Clip en Plata 925 con diseño de collar y hebilla en relieve, decorado con huellitas esmaltadas en colores vibrantes y circones blancos.',
+        detalles: 'Material: Plata 925 + esmalte multicolor + circones cúbicos · Ideal para amantes de las mascotas.',
+        variantLabel: '',
+        variants: [],
+        colors: [],
+        tipoSvg: 'clip'
+      },
+      {
+        id: 'sep-12',
+        collection: 'joyeria',
+        nombre: 'Clip Corazón Amor de Mascota',
+        categoria: 'Clips',
+        packGrupo: 'joyeria',
+        packRol: 'separador',
+        precio: 8.50,
+        badge: 'Grabado',
+        badgeGold: false,
+        imagen: 'Images/21.jpg',
+        descripcion: 'Clip en forma de corazón en Plata 925 pulida con tierno grabado minimalista de abrazo con mascota y detalles de huellas en los laterales.',
+        detalles: 'Material: Plata esterlina 925 · Acabado espejo con grabado artístico · Diseño emotivo y delicado.',
+        variantLabel: '',
+        variants: [],
+        colors: [],
+        tipoSvg: 'clip'
+      },
+      {
+        id: 'sep-13',
+        collection: 'joyeria',
+        nombre: 'Clip Corazones Pavé "LOVE"',
+        categoria: 'Clips',
+        packGrupo: 'joyeria',
+        packRol: 'separador',
+        precio: 8.50,
+        badge: 'Favorito',
+        badgeGold: true,
+        imagen: 'Images/25.jpg',
+        descripcion: 'Clip en Plata 925 con corazones engastados en microcircones blancos, bordes perlados y la palabra "LOVE" grabada en el lateral.',
+        detalles: 'Material: Plata 925 + circones cúbicos transparentes · Grabado lateral "LOVE" · Brillo clásico y romántico.',
+        variantLabel: '',
+        variants: [],
+        colors: [],
+        tipoSvg: 'clip'
+      },
+      {
+        id: 'sep-14',
+        collection: 'joyeria',
+        nombre: 'Clip Huellas Negras y Doble Pavé',
+        categoria: 'Clips',
+        packGrupo: 'joyeria',
+        packRol: 'separador',
+        precio: 8.50,
+        badge: 'Plata 925',
+        badgeGold: false,
+        imagen: 'Images/28.jpg',
+        descripcion: 'Clip en Plata 925 con banda central de huellitas en esmalte negro enmarcadas por dos hileras brillantes de circones blancos.',
+        detalles: 'Material: Plata esterlina 925 + esmalte negro + circones cúbicos · Sello S925 lateral.',
+        variantLabel: '',
+        variants: [],
+        colors: [],
+        tipoSvg: 'clip'
+      },
+      {
+        id: 'sep-15',
+        collection: 'joyeria',
+        nombre: 'Clip Ojo Turco Protección',
+        categoria: 'Clips',
+        packGrupo: 'joyeria',
+        packRol: 'separador',
+        precio: 8.50,
+        badge: 'Amuleto',
+        badgeGold: true,
+        imagen: 'Images/30.jpg',
+        descripcion: 'Clip redondeado en Plata 925 pulida con amuletos de Ojo Turco esmaltados en azul profundo, blanco y negro.',
+        detalles: 'Material: Plata 925 + esmalte artesanal · Sello S925 lateral · Símbolo de protección y buena energía.',
+        variantLabel: '',
+        variants: [],
+        colors: [],
+        tipoSvg: 'clip'
+      },
+      {
+        id: 'sep-16',
+        collection: 'joyeria',
+        nombre: 'Clip Jardín Floral Amatista',
+        categoria: 'Clips',
+        packGrupo: 'joyeria',
+        packRol: 'separador',
+        precio: 8.50,
+        badge: 'Nuevo',
+        badgeGold: false,
+        imagen: 'Images/46.jpg',
+        descripcion: 'Clip en Plata 925 con delicado relieve de flores y hojas, salpicado con destellos de circones en tonos lila y violeta.',
+        detalles: 'Material: Plata esterlina 925 + circones tono amatista y lavanda · Acabado floral en relieve.',
+        variantLabel: '',
+        variants: [],
+        colors: [],
+        tipoSvg: 'clip'
+      },
+      {
+        id: 'sep-17',
+        collection: 'joyeria',
+        nombre: 'Clip "FOREVER" Arcoíris Cristales',
+        categoria: 'Clips',
+        packGrupo: 'joyeria',
+        packRol: 'separador',
+        precio: 8.50,
+        badge: 'Destacado',
+        badgeGold: true,
+        imagen: 'Images/47.jpg',
+        descripcion: 'Clip en Plata 925 con banda central grabada "FOREVER", rodeada por dos filas de circones multicolor y corazones calados en los costados.',
+        detalles: 'Material: Plata 925 + circones cúbicos arcoíris · Grabado central "FOREVER" · Aporta color y luz a tu pulsera.',
+        variantLabel: '',
+        variants: [],
+        colors: [],
+        tipoSvg: 'clip'
+      },
+
+      // --- JOYERÍA PLATA 925: CHARMS (12) ---
+      {
+        id: 'cha-01',
+        collection: 'joyeria',
+        nombre: 'Charm Colgante Luna y Corazón Zafiro',
+        categoria: 'Charms',
+        packGrupo: 'joyeria',
+        packRol: 'charm',
+        precio: 12.50,
+        badge: 'Plata 925',
+        badgeGold: true,
+        imagen: 'Images/5.jpg',
+        descripcion: 'Charm colgante en Plata 925 con media luna grabada "I love you to the moon and back" y un brillante corazón azul zafiro.',
+        detalles: 'Material: Plata 925 + cristal azul corte corazón · Argolla con estrellas y circones azules · Sello S925.',
+        variantLabel: '',
+        variants: [],
+        colors: [],
+        tipoSvg: 'charm-corazon'
+      },
+      {
+        id: 'cha-02',
+        collection: 'joyeria',
+        nombre: 'Charm Colgante Árbol de la Vida Azul',
+        categoria: 'Charms',
+        packGrupo: 'joyeria',
+        packRol: 'charm',
+        precio: 12.50,
+        badge: 'Favorito',
+        badgeGold: true,
+        imagen: 'Images/7.jpg',
+        descripcion: 'Charm colgante en Plata 925 con Árbol de la Vida calado sobre cristal azul facetado y argolla con corazones y circones celestes.',
+        detalles: 'Material: Plata esterlina 925 + cristal azul facetado · Sello S925 · Símbolo de vida, fuerza y conexión.',
+        variantLabel: '',
+        variants: [],
+        colors: [],
+        tipoSvg: 'charm-arbol'
+      },
+      {
+        id: 'cha-03',
+        collection: 'joyeria',
+        nombre: 'Charm Colgante Vaquero Sheriff',
+        categoria: 'Charms',
+        packGrupo: 'joyeria',
+        packRol: 'charm',
+        precio: 12.50,
+        badge: 'Nuevo',
+        badgeGold: false,
+        imagen: 'Images/12.jpg',
+        descripcion: 'Charm colgante en Plata 925 con figura de vaquero sheriff saludando con su sombrero y detalle de estrella dorada esmaltada.',
+        detalles: 'Material: Plata 925 pulida + esmalte amarillo · Diseño divertido y detallado para coleccionistas.',
+        variantLabel: '',
+        variants: [],
+        colors: [],
+        tipoSvg: 'charm-corazon'
+      },
+      {
+        id: 'cha-05',
+        collection: 'joyeria',
+        nombre: 'Charm Búho Galaxia Corazón Azul',
+        categoria: 'Charms',
+        packGrupo: 'joyeria',
+        packRol: 'charm',
+        precio: 12.50,
+        badge: 'Nuevo',
+        badgeGold: true,
+        imagen: 'Images/22.jpg',
+        descripcion: 'Charm en Plata 925 con figura de búho esmaltado en tonos azul y morado galaxia, con un brillante cristal celeste corte corazón en el pecho.',
+        detalles: 'Material: Plata 925 + esmalte degradado + cristal azul · Símbolo de sabiduría y protección.',
+        variantLabel: '',
+        variants: [],
+        colors: [],
+        tipoSvg: 'charm-corazon'
+      },
+      {
+        id: 'cha-06',
+        collection: 'joyeria',
+        nombre: 'Charm Colgante Gemas del Infinito',
+        categoria: 'Charms',
+        packGrupo: 'joyeria',
+        packRol: 'charm',
+        precio: 12.50,
+        badge: 'Colección',
+        badgeGold: true,
+        imagen: 'Images/26.jpg',
+        descripcion: 'Charm colgante bicolor en baño dorado y plata con aro central y cinco dijes de cristales multicolor inspirados en las Gemas del Infinito.',
+        detalles: 'Material: Aleación baño oro y plata + circones multicolor · Grabados laterales · Ideal para fans de superhéroes.',
+        variantLabel: '',
+        variants: [],
+        colors: [],
+        tipoSvg: 'charm-arbol'
+      },
+      {
+        id: 'cha-07',
+        collection: 'joyeria',
+        nombre: 'Charm Colgante As de Corazones',
+        categoria: 'Charms',
+        packGrupo: 'joyeria',
+        packRol: 'charm',
+        precio: 12.50,
+        badge: 'Plata 925',
+        badgeGold: false,
+        imagen: 'Images/27.jpg',
+        descripcion: 'Charm colgante en Plata 925 con forma de carta As de Corazones, detalles en esmalte rojo y un cristal rubí corte corazón en el centro.',
+        detalles: 'Material: Plata esterlina 925 + cristal rojo + esmalte · Sello S925 · Toque original y elegante.',
+        variantLabel: '',
+        variants: [],
+        colors: [],
+        tipoSvg: 'charm-corazon'
+      },
+      {
+        id: 'cha-08',
+        collection: 'joyeria',
+        nombre: 'Charm Alienígena Espacial Brillo',
+        categoria: 'Charms',
+        packGrupo: 'joyeria',
+        packRol: 'charm',
+        precio: 12.50,
+        badge: 'Divertido',
+        badgeGold: false,
+        imagen: 'Images/31.jpg',
+        descripcion: 'Charm en Plata 925 con figura de alienígena de tres ojos en esmalte verde con destellos brillantes y traje espacial azul.',
+        detalles: 'Material: Plata 925 + esmalte verde glitter y azul · Diseño llamativo para coleccionistas.',
+        variantLabel: '',
+        variants: [],
+        colors: [],
+        tipoSvg: 'charm-corazon'
+      },
+      {
+        id: 'cha-09',
+        collection: 'joyeria',
+        nombre: 'Charm Pelota Estrella Clásica',
+        categoria: 'Charms',
+        packGrupo: 'joyeria',
+        packRol: 'charm',
+        precio: 12.50,
+        badge: 'Colorido',
+        badgeGold: false,
+        imagen: 'Images/32.jpg',
+        descripcion: 'Charm esférico en Plata 925 esmaltado en tonos azul y amarillo vibrante con una icónica estrella roja al centro.',
+        detalles: 'Material: Plata 925 + esmalte artesanal tricolor · Aporta un punto de color alegre a tu pulsera.',
+        variantLabel: '',
+        variants: [],
+        colors: [],
+        tipoSvg: 'charm-murano'
+      },
+      {
+        id: 'cha-10',
+        collection: 'joyeria',
+        nombre: 'Charm Colgante Guardián Espacial en Vuelo',
+        categoria: 'Charms',
+        packGrupo: 'joyeria',
+        packRol: 'charm',
+        precio: 12.50,
+        badge: 'Favorito',
+        badgeGold: true,
+        imagen: 'Images/33.jpg',
+        descripcion: 'Charm colgante en Plata 925 de astronauta en pose de vuelo con casco transparente y detalles en esmalte verde, morado y rojo.',
+        detalles: 'Material: Plata esterlina 925 + esmalte multicolor · Sello S925 · Alas desplegadas con gran nivel de detalle.',
+        variantLabel: '',
+        variants: [],
+        colors: [],
+        tipoSvg: 'charm-arbol'
+      },
+      {
+        id: 'cha-11',
+        collection: 'joyeria',
+        nombre: 'Charm Mini Guardián Espacial',
+        categoria: 'Charms',
+        packGrupo: 'joyeria',
+        packRol: 'charm',
+        precio: 12.50,
+        badge: 'Nuevo',
+        badgeGold: false,
+        imagen: 'Images/34.jpg',
+        descripcion: 'Charm en Plata 925 estilo chibi de guardián espacial sonriente con traje detallado en esmalte morado y verde.',
+        detalles: 'Material: Plata 925 + esmalte morado y verde · Núcleo pasante estándar.',
+        variantLabel: '',
+        variants: [],
+        colors: [],
+        tipoSvg: 'charm-corazon'
+      },
+      {
+        id: 'cha-12',
+        collection: 'joyeria',
+        nombre: 'Charm Colgante Cruz Corazón Celeste',
+        categoria: 'Charms',
+        packGrupo: 'joyeria',
+        packRol: 'charm',
+        precio: 12.50,
+        badge: 'Delicado',
+        badgeGold: true,
+        imagen: 'Images/36.jpg',
+        descripcion: 'Charm colgante en Plata 925 con forma de cruz estilizada, corazón de cristal azul celeste al centro y circones azules y blancos.',
+        detalles: 'Material: Plata esterlina 925 + circones cúbicos azules y blancos · Argolla grabada "FOREVER".',
+        variantLabel: '',
+        variants: [],
+        colors: [],
+        tipoSvg: 'charm-arbol'
+      },
+      {
+        id: 'cha-13',
+        collection: 'joyeria',
+        nombre: 'Charm Colgante Corazón Galaxia Robots',
+        categoria: 'Charms',
+        packGrupo: 'joyeria',
+        packRol: 'charm',
+        precio: 12.50,
+        badge: 'Romántico',
+        badgeGold: true,
+        imagen: 'Images/45.jpg',
+        descripcion: 'Charm colgante en forma de corazón en Plata 925 con tierna escena de pareja de robots sobre un fondo espacial esmaltado en azul y morado.',
+        detalles: 'Material: Plata 925 + esmalte galaxia · Doble capa en relieve · Ideal para regalar.',
+        variantLabel: '',
+        variants: [],
+        colors: [],
+        tipoSvg: 'charm-corazon'
+      },
+
+      // --- JOYERÍA PLATA 925: CADENAS DE SEGURIDAD (1) ---
       {
         id: 'cad-01',
         collection: 'joyeria',
-        nombre: 'Cadena de Seguridad Doble Corazón',
+        nombre: 'Cadena de Seguridad Lazo y Cristales Rosa',
         categoria: 'Cadenas de Seguridad',
         packGrupo: 'joyeria',
         packRol: 'extra',
         precio: 10.00,
-        badge: 'Esencial',
-        badgeGold: false,
-        descripcion: 'Protege tus charms al abrir o cerrar tu pulsera, con topes grabados y fino dije corazón.',
-        detalles: 'Material: Plata 925 · Largo de cadena: 5 cm · Topes con rosca de seguridad.',
+        badge: 'Nuevo',
+        badgeGold: true,
+        imagen: 'Images/19.jpg',
+        descripcion: 'Cadena de seguridad en Plata 925 con topes engastados en circones rosa pastel y un delicado dije de lazo con cristal central.',
+        detalles: 'Material: Plata esterlina 925 + circones rosa · Sello S925 · Protege tus charms con un toque femenino y elegante.',
         variantLabel: '',
         variants: [],
         colors: [],
@@ -2786,7 +3478,7 @@
             <circle cx="120" cy="100" r="15" fill="#EDE7DE" stroke="#5A6069" stroke-width="1.5"/>
           </svg>`,
         'clip': `
-          <svg viewBox="0 0 240 200" width="200" height="168" role="img" aria-label="Clip Separador">
+          <svg viewBox="0 0 240 200" width="200" height="168" role="img" aria-label="Clip">
             <ellipse cx="120" cy="171" rx="44" ry="8" fill="#1E1C1A" opacity="0.1"/>
             <rect x="82" y="38" width="84" height="122" rx="34" fill="url(#sqn-silver-dark)"/>
             <rect x="74" y="36" width="84" height="122" rx="34" fill="url(#sqn-silver)" stroke="#70767F" stroke-width="1.2"/>
@@ -2797,7 +3489,7 @@
             <circle cx="116" cy="134" r="5" fill="#FFFFFF" stroke="#9FA6B0" stroke-width="1"/>
           </svg>`,
         'separador': `
-          <svg viewBox="0 0 240 200" width="200" height="168" role="img" aria-label="Separador Oro Rosa">
+          <svg viewBox="0 0 240 200" width="200" height="168" role="img" aria-label="Clip Oro Rosa">
             <ellipse cx="120" cy="171" rx="40" ry="8" fill="#1E1C1A" opacity="0.1"/>
             <ellipse cx="125" cy="99" rx="34" ry="60" fill="none" stroke="url(#sqn-silver)" stroke-width="14"/>
             <ellipse cx="116" cy="99" rx="34" ry="60" fill="none" stroke="url(#sqn-rose)" stroke-width="16"/>
@@ -3150,11 +3842,11 @@
           <div class="hero-eyebrow">${state.collection === 'todas' ? 'Sine Qua Non · Dos Colecciones' : 'Colección Plata Esterlina 925'}</div>
           <h1>Pulseras y charms que <em>cuentan tu historia</em></h1>
           <p class="hero-lead">
-            Combina tu pulsera base con separadores y charms en Plata 925, o explora nuestra Colección Urban. Ambos packs se calculan en paralelo en tu bolsa.
+            Combina tu pulsera base con clips y charms en Plata 925, o explora nuestra Colección Urban. Ambos packs se calculan en paralelo en tu bolsa.
           </p>
           <div class="hero-recipe">
             <span>1 Pulsera</span><span class="plus">+</span>
-            <span>2 Separadores</span><span class="plus">+</span>
+            <span>2 Clips</span><span class="plus">+</span>
             <span>3 Charms</span><span class="plus">=</span>
             <span class="reward">US$ 50.00</span>
           </div>
@@ -3170,17 +3862,17 @@
             <span class="hero-cat-price">US$ 19.00</span>
             <span class="hero-cat-note">Plata 925 · Talla 20 cm</span>
           </button>
-          <button type="button" class="hero-cat-card" data-jump-col="joyeria" data-jump-cat="Separadores & Clips">
+          <button type="button" class="hero-cat-card" data-jump-col="joyeria" data-jump-cat="Clips">
             <div class="hero-cat-icon"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="7" y="4" width="10" height="16" rx="4"/></svg></div>
-            <h3>Separadores</h3>
+            <h3>Clips</h3>
             <span class="hero-cat-price">US$ 8.50</span>
-            <span class="hero-cat-note">Clips y oro rosa</span>
+            <span class="hero-cat-note">Plata 925 y cristales</span>
           </button>
           <button type="button" class="hero-cat-card" data-jump-col="joyeria" data-jump-cat="Charms">
             <div class="hero-cat-icon"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/></svg></div>
             <h3>Charms</h3>
             <span class="hero-cat-price">US$ 12.50</span>
-            <span class="hero-cat-note">Pavé, Árbol y Murano</span>
+            <span class="hero-cat-note">Luna, Árbol y Vaquero</span>
           </button>
           <button type="button" class="hero-cat-card" data-jump-col="joyeria" data-jump-cat="Cadenas de Seguridad">
             <div class="hero-cat-icon"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 10c0 6 14 6 14 0"/><circle cx="5" cy="8" r="2"/><circle cx="19" cy="8" r="2"/></svg></div>
@@ -3326,7 +4018,7 @@
       const titles = {
         joyeria: 'Catálogo Joyería Plata 925',
         urban: 'Catálogo Colección Urban',
-        todas: 'Catálogo Completo (20 Piezas)'
+        todas: 'Catálogo Completo (57 Piezas)'
       };
       document.getElementById('catalogTitle').textContent = titles[state.collection];
     }
@@ -3469,7 +4161,6 @@
       }
 
       saveCart();
-      // Si el usuario agrega de la otra colección, sincronizar el tab del constructor si no estaba en ella
       if (prod.packGrupo && state.packTab !== prod.packGrupo) {
         state.packTab = prod.packGrupo;
       }
