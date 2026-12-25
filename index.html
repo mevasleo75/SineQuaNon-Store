@@ -989,6 +989,12 @@
 
     .card:hover .card-media .media-inner { transform: scale(1.05); }
     .card-media svg { max-width: 100%; max-height: 100%; height: auto; }
+    .card-media img, .bag-thumb img, .modal-media img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      border-radius: 8px;
+    }
 
     .badge {
       position: absolute;
@@ -2399,15 +2405,16 @@
       {
         id: 'sep-01',
         collection: 'joyeria',
-        nombre: 'Clip Separador Banda Brillante',
+        nombre: 'Clip Separador "You Are a Gem" Multicolor',
         categoria: 'Separadores & Clips',
         packGrupo: 'joyeria',
         packRol: 'separador',
         precio: 8.50,
-        badge: 'Con silicona',
-        badgeGold: false,
-        descripcion: 'Separador con agarre interno de silicona que fija tus charms en la sección exacta que elijas.',
-        detalles: 'Material: Plata 925 + microcircones · Incluye anillo interior de silicona antideslizante.',
+        badge: 'Con grabado',
+        badgeGold: true,
+        imagen: 'Images/clip-you-are-a-gem.png',
+        descripcion: 'Clip separador en Plata 925 pulida con destellos de cristales multicolor en tonos lila, ámbar y celeste, y el mensaje grabado "YOU ARE A GEM" en el lateral.',
+        detalles: 'Material: Plata esterlina 925 + circones cúbicos multicolor · Grabado lateral "YOU ARE A GEM" · Mantiene tus charms fijos y equilibrados.',
         variantLabel: '',
         variants: [],
         colors: [],
@@ -2715,7 +2722,7 @@
     ];
 
     // =========================================================
-    // 3. ILUSTRACIONES SVG (JOYERÍA METÁLICA + URBAN DINÁMICOS)
+    // 3. ILUSTRACIONES SVG Y SOPORTE PARA IMÁGENES REALES
     // =========================================================
     function getProductSvg(tipo, colorHex = '#1E1C1A') {
       const isLight = ['#f3f1ec', '#e5e7eb', '#d6cfc2'].includes(String(colorHex).toLowerCase());
@@ -2905,6 +2912,13 @@
       };
 
       return svgs[tipo] || svgs['pulsera'];
+    }
+
+    function getProductMedia(prod, colorHex = '#1E1C1A') {
+      if (prod.imagen) {
+        return `<img src="${prod.imagen}" alt="${escapeHtml(prod.nombre)}" loading="lazy" />`;
+      }
+      return getProductSvg(prod.tipoSvg, colorHex);
     }
 
     // =========================================================
@@ -3406,7 +3420,7 @@
           <article class="card">
             <div class="card-media" data-open-modal="${prod.id}">
               ${prod.badge ? `<span class="badge ${prod.badgeGold ? 'badge-gold' : ''}">${escapeHtml(prod.badge)}</span>` : ''}
-              <div class="media-inner">${getProductSvg(prod.tipoSvg, activeColor ? activeColor.hex : '#1E1C1A')}</div>
+              <div class="media-inner">${getProductMedia(prod, activeColor ? activeColor.hex : '#1E1C1A')}</div>
               <button type="button" class="quick-view-btn" data-open-modal="${prod.id}">Vista rápida</button>
             </div>
             <div class="card-body">
@@ -3533,7 +3547,7 @@
 
           return `
             <div class="bag-item">
-              <div class="bag-thumb">${getProductSvg(prod.tipoSvg, item.colorHex)}</div>
+              <div class="bag-thumb">${getProductMedia(prod, item.colorHex)}</div>
               <div class="bag-info">
                 <h4>${escapeHtml(prod.nombre)}</h4>
                 <div class="bag-meta">${escapeHtml(metaParts.join(' · '))}</div>
@@ -3666,7 +3680,7 @@
 
       document.getElementById('modalBody').innerHTML = `
         <div class="modal-grid">
-          <div class="modal-media">${getProductSvg(prod.tipoSvg, activeColor ? activeColor.hex : '#1E1C1A')}</div>
+          <div class="modal-media">${getProductMedia(prod, activeColor ? activeColor.hex : '#1E1C1A')}</div>
           <div class="modal-info">
             <span class="card-cat">${escapeHtml(prod.categoria)}</span>
             <h3 id="modalTitle">${escapeHtml(prod.nombre)}</h3>
