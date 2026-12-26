@@ -4212,11 +4212,17 @@
         state.category = 'Todas';
       }
 
-      document.getElementById('categoryFilters').innerHTML = cats.map(cat => `
-        <button type="button" class="filter-btn ${state.category === cat ? 'active' : ''}" data-category="${escapeHtml(cat)}">
-          ${escapeHtml(cat)}
-        </button>
-      `).join('');
+     document.getElementById('categoryFilters').innerHTML = cats.map(cat => {
+        const total = cat === 'Todas'
+          ? baseList.length
+          : baseList.filter(p => p.categoria === cat).length;
+
+        return `
+          <button type="button" class="filter-btn ${state.category === cat ? 'active' : ''}" data-category="${escapeHtml(cat)}">
+            ${escapeHtml(cat)} (${total})
+          </button>
+        `;
+      }).join('');
 
       const titles = {
         joyeria: 'Catálogo Joyería Plata 925',
