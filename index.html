@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-  <script type="text/javascript" src="https://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=Rg_BjYndMWNSmjmSvHJep9Qfp21ZrnT3_p1GyZixfM3xkMms169xMtPaf3XwYXj-RIVovjvHS55qGvejpHtNVG31PEHmoP9mSIZAW0LZYH9aCFUAOiA59YJs9TXxw7q3GrIqKYSelMzIZhAGFaY1OXIRK6wF0nlJJa3nBs4ulrqI_bxSdKZDUKor3ZkNe7AYu_qIZ3AmVTq0d0Hr2Pv2WYFX1ek_reCRtqj3hD72n3-naj__mTROCA5xvGJN3IT2C_DGSndm93CyaPJGDbOyj0HxuAaUzLjWo9BNUdGb6-KVajgYry4LeHvd0r1JKyRb" charset="UTF-8"></script><link rel="stylesheet" crossorigin="anonymous" href="https://gc.kis.v2.scr.kaspersky-labs.com/E3E8934C-235A-4B0E-825A-35A08381A191/abn/main.css?attr=aHR0cHM6Ly9jb250cmlidXRpb24udXNlcmNvbnRlbnQuZ29vZ2xlLmNvbS9kb3dubG9hZD9jPUNneGlZWEprWDNOMGIzSmhaMlVTVUJJTmNtVnpjRzl1YzJWZlpHRjBZUm9fQ2pBelptRmtZVE16WWpZell6UmhORFF3TURBd05qWXpOMk5tWlRCbFpHRXlZVEF4WldVNFpXVTFZMk15WkdRM1ptSVNDeElIRUpiWmt2N2VBUmdCJmZpbGVuYW1lPWluZGV4Lmh0bWwmb3BpPTEwMzEzNTA1MA"/><style>
+  <style>
     :root {
       --bg: #FAF9F7;
       --surface: #FFFFFF;
@@ -978,6 +978,10 @@
       overflow: hidden;
     }
 
+    .card-media.has-carousel {
+      padding: 0;
+    }
+
     .card-media .media-inner {
       width: 100%;
       height: 100%;
@@ -987,13 +991,118 @@
       transition: transform 0.35s ease;
     }
 
-    .card:hover .card-media .media-inner { transform: scale(1.05); }
+    .card:hover .card-media:not(.has-carousel) .media-inner { transform: scale(1.05); }
     .card-media svg { max-width: 100%; max-height: 100%; height: auto; }
     .card-media img, .bag-thumb img, .modal-media img {
       max-width: 100%;
       max-height: 100%;
       object-fit: contain;
       border-radius: 8px;
+    }
+
+    /* =============================================
+       CARRUSEL DESLIZABLE (MORRALES / MULTI-FOTO)
+       ============================================= */
+    .carousel-wrap {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    .carousel-track {
+      display: flex;
+      width: 100%;
+      height: 100%;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .carousel-track::-webkit-scrollbar {
+      display: none;
+    }
+
+    .carousel-slide {
+      flex: 0 0 100%;
+      width: 100%;
+      height: 100%;
+      scroll-snap-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px 34px 26px;
+    }
+
+    .carousel-slide img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      user-select: none;
+    }
+
+    .carousel-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--charcoal);
+      font-size: 1.15rem;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 4;
+      box-shadow: var(--shadow-sm);
+      transition: background 0.18s, color 0.18s;
+    }
+
+    .carousel-btn:hover {
+      background: var(--charcoal);
+      color: #FFFFFF;
+      border-color: var(--charcoal);
+    }
+
+    .carousel-btn.prev { left: 8px; }
+    .carousel-btn.next { right: 8px; }
+
+    .carousel-dots {
+      position: absolute;
+      bottom: 8px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(255, 255, 255, 0.85);
+      padding: 4px 8px;
+      border-radius: 999px;
+      z-index: 4;
+    }
+
+    .carousel-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      border: none;
+      background: #CFC6B8;
+      cursor: pointer;
+      padding: 0;
+      transition: all 0.2s;
+    }
+
+    .carousel-dot.active {
+      background: var(--charcoal);
+      width: 14px;
+      border-radius: 999px;
     }
 
     .badge {
@@ -1008,7 +1117,8 @@
       text-transform: uppercase;
       padding: 4px 10px;
       border-radius: 999px;
-      z-index: 2;
+      z-index: 5;
+      pointer-events: none;
     }
 
     .badge-gold { background: var(--gold); color: #FFFFFF; }
@@ -1028,7 +1138,7 @@
       opacity: 0;
       transform: translateY(5px);
       transition: opacity 0.2s, transform 0.2s, background 0.2s;
-      z-index: 2;
+      z-index: 5;
     }
 
     .card:hover .quick-view-btn { opacity: 1; transform: translateY(0); }
@@ -1704,7 +1814,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      z-index: 3;
+      z-index: 6;
     }
 
     .modal-grid { display: grid; grid-template-columns: 1fr 1fr; }
@@ -1716,7 +1826,9 @@
       align-items: center;
       justify-content: center;
       min-height: 280px;
+      max-height: 380px;
       border-right: 1px solid var(--border);
+      position: relative;
     }
 
     .modal-media svg { max-width: 100%; max-height: 230px; height: auto; }
@@ -1928,7 +2040,7 @@
       .modal-media {
         border-right: none;
         border-bottom: 1px solid var(--border);
-        min-height: 210px;
+        min-height: 230px;
       }
       .quick-view-btn { opacity: 1; transform: none; }
     }
@@ -2060,7 +2172,7 @@
     <div class="collection-tabs" role="tablist" aria-label="Selector de colección">
       <button type="button" class="col-tab active" data-collection="joyeria">Joyería Plata 925</button>
       <button type="button" class="col-tab" data-collection="urban">Colección Urban</button>
-      <button type="button" class="col-tab" data-collection="todas">Ver Todo (57)</button>
+      <button type="button" class="col-tab" data-collection="todas" id="tabVerTodo">Ver Todo</button>
     </div>
   </div>
 
@@ -2108,7 +2220,7 @@
     </div>
   </section>
 
-  <!-- 6. CATÁLOGO COMPLETO (57 PRODUCTOS) -->
+  <!-- 6. CATÁLOGO COMPLETO -->
   <main class="catalog-section" id="catalogo">
     <div class="catalog-head">
       <div>
@@ -2209,7 +2321,7 @@
           <label class="field-label" for="clientNote">Nota adicional (opcional)</label>
           <textarea id="clientNote" rows="2" placeholder="Ej: Es para regalo, horario de entrega..."></textarea>
         </div>
-        <div class="form-error" id="formError">Por favor completa tu nombre y /dirección para continuar.</div>
+        <div class="form-error" id="formError">Por favor completa tu nombre y comuna/dirección para continuar.</div>
       </form>
     </div>
 
@@ -2281,7 +2393,7 @@
       telefonoVisible: '+56 9 2007 4712',
       logoUrl: 'logo-sinequanon.png',
       moneda: 'US$ ',
-      storageKey: 'sqn_hybrid_cart_v1',
+      storageKey: 'sqn_hybrid_cart_v2',
       packs: {
         joyeria: {
           id: 'joyeria',
@@ -2311,7 +2423,7 @@
     };
 
     // =========================================================
-    // 2. CATÁLOGO COMPLETO (57 PRODUCTOS: 45 JOYERÍA + 12 URBAN)
+    // 2. CATÁLOGO COMPLETO
     // =========================================================
     const PRODUCTOS = [
       // --- JOYERÍA PLATA 925: PULSERAS (15) ---
@@ -2601,7 +2713,7 @@
         tipoSvg: 'pulsera'
       },
 
-      // --- JOYERÍA PLATA 925: CLIPS (17) ---
+      // --- JOYERÍA PLATA 925: CLIPS / SEPARADORES (19) ---
       {
         id: 'sep-01',
         collection: 'joyeria',
@@ -2908,8 +3020,44 @@
         colors: [],
         tipoSvg: 'clip'
       },
+      {
+        id: 'sep-18',
+        collection: 'joyeria',
+        nombre: 'Clip Espiral Pavé Plata 925',
+        categoria: 'Clips',
+        packGrupo: 'joyeria',
+        packRol: 'separador',
+        precio: 8.50,
+        badge: 'Nuevo',
+        badgeGold: true,
+        imagen: 'Images/48.jpg',
+        descripcion: 'Clip redondeado en Plata 925 con bandas diagonales pulidas intercaladas con hileras brillantes de microcircones blancos.',
+        detalles: 'Material: Plata esterlina 925 + microcircones cúbicos · Diseño espiral luminoso y elegante.',
+        variantLabel: '',
+        variants: [],
+        colors: [],
+        tipoSvg: 'clip'
+      },
+      {
+        id: 'sep-19',
+        collection: 'joyeria',
+        nombre: 'Clip Noche de Estrellas Zafiro',
+        categoria: 'Clips',
+        packGrupo: 'joyeria',
+        packRol: 'separador',
+        precio: 8.50,
+        badge: 'Nuevo',
+        badgeGold: false,
+        imagen: 'Images/49.jpg',
+        descripcion: 'Clip cilíndrico en Plata 925 pulida con estrellas en azul zafiro, destellos de cristales amarillos y blancos, y estrellas caladas en los costados.',
+        detalles: 'Material: Plata 925 + cristales azules, amarillos y blancos · Detalle celestial en los laterales.',
+        variantLabel: '',
+        variants: [],
+        colors: [],
+        tipoSvg: 'clip'
+      },
 
-      // --- JOYERÍA PLATA 925: CHARMS (12) ---
+      // --- JOYERÍA PLATA 925: CHARMS (13) ---
       {
         id: 'cha-01',
         collection: 'joyeria',
@@ -3126,6 +3274,24 @@
         colors: [],
         tipoSvg: 'charm-corazon'
       },
+      {
+        id: 'cha-14',
+        collection: 'joyeria',
+        nombre: 'Charm Colgante Ojo Turco Giratorio',
+        categoria: 'Charms',
+        packGrupo: 'joyeria',
+        packRol: 'charm',
+        precio: 12.50,
+        badge: 'Amuleto',
+        badgeGold: true,
+        imagen: 'Images/50.jpg',
+        descripcion: 'Charm colgante en Plata 925 con amuleto central giratorio de Ojo Turco en azul profundo, rodeado por un aro de circones azules y blancos.',
+        detalles: 'Material: Plata esterlina 925 + esmalte azul + circones cúbicos · Símbolo de protección y buena energía.',
+        variantLabel: '',
+        variants: [],
+        colors: [],
+        tipoSvg: 'charm-corazon'
+      },
 
       // --- JOYERÍA PLATA 925: CADENAS DE SEGURIDAD (1) ---
       {
@@ -3151,132 +3317,261 @@
       {
         id: 'fr-01',
         collection: 'urban',
-        nombre: 'Franela Oversize Heavyweight',
+        nombre: 'Franela Ramen Fugu Amarilla',
+        categoria: 'Franelas',
+        packGrupo: 'urban',
+        packRol: 'franela',
+        precio: 25.00,
+        badge: 'Nuevo',
+        badgeGold: true,
+        imagen: 'Images/51.jpg',
+        descripcion: 'Franela amarilla vibrante con estampado frontal estilo póster retro japonés de pez globo (Fugu) y ramen.',
+        detalles: 'Algodón suave de alta calidad · Corte casual urbano · Estampado frontal duradero.',
+        variantLabel: 'Talla',
+        variants: ['S', 'M', 'L', 'XL'],
+        availableVariants: ['L'],
+        colors: [],
+        tipoSvg: 'shirt-basic'
+      },
+      {
+        id: 'fr-02',
+        collection: 'urban',
+        nombre: 'Franela Malt Whiskey Azul Marino',
+        categoria: 'Franelas',
+        packGrupo: 'urban',
+        packRol: 'franela',
+        precio: 25.00,
+        badge: 'Nuevo',
+        badgeGold: false,
+        imagen: 'Images/52.jpg',
+        descripcion: 'Franela azul marino con estampado frontal humorístico "Malt Whiskey" e ilustración colorida de botellas.',
+        detalles: 'Algodón cómodo y fresco · Corte regular fit · Ideal para salidas casuales.',
+        variantLabel: 'Talla',
+        variants: ['S', 'M', 'L', 'XL'],
+        availableVariants: ['L'],
+        colors: [],
+        tipoSvg: 'shirt-basic'
+      },
+      {
+        id: 'fr-03',
+        collection: 'urban',
+        nombre: 'Franela Oversize Oso Montaña Gris',
         categoria: 'Franelas',
         packGrupo: 'urban',
         packRol: 'franela',
         precio: 25.00,
         badge: 'Más vendida',
         badgeGold: true,
-        descripcion: 'Corte urbano oversize en algodón peinado de 240g. Cuello grueso que no se deforma y caída estructurada premium.',
-        detalles: '100% Algodón peinado 240g · Corte Oversize · Costuras reforzadas en hombros.',
+        imagen: 'Images/53.jpg',
+        descripcion: 'Franela corte oversize en tono gris piedra con gráfico de oso y montaña en el pecho y estampado protagonista en la espalda.',
+        detalles: 'Algodón pesado premium · Corte Oversize · Estampado frente y espalda.',
         variantLabel: 'Talla',
         variants: ['S', 'M', 'L', 'XL'],
-        colors: [
-          { name: 'Negro', hex: '#1E1C1A' },
-          { name: 'Blanco Hueso', hex: '#F3F1EC' },
-          { name: 'Verde Bosque', hex: '#1E4632' },
-          { name: 'Azul Acero', hex: '#3B6690' }
-        ],
+        availableVariants: ['L'],
+        colors: [],
         tipoSvg: 'shirt-oversize'
       },
       {
-        id: 'fr-02',
+        id: 'fr-04',
         collection: 'urban',
-        nombre: 'Franela Básica Algodón Pima',
+        nombre: 'Franela Columbia Sportswear Blanca',
+        categoria: 'Franelas',
+        packGrupo: 'urban',
+        packRol: 'franela',
+        precio: 25.00,
+        badge: 'Clásica',
+        badgeGold: false,
+        imagen: 'Images/54.jpg',
+        descripcion: 'Franela blanca clásica con el icónico logotipo de Columbia Sportswear Company estampado al frente en tonos azul y naranja.',
+        detalles: 'Algodón transpirable · Corte clásico · Estilo outdoor y diario.',
+        variantLabel: 'Talla',
+        variants: ['S', 'M', 'L', 'XL'],
+        availableVariants: ['L'],
+        colors: [],
+        tipoSvg: 'shirt-basic'
+      },
+      {
+        id: 'fr-05',
+        collection: 'urban',
+        nombre: 'Franela Columbia Sportswear Negra',
+        categoria: 'Franelas',
+        packGrupo: 'urban',
+        packRol: 'franela',
+        precio: 25.00,
+        badge: 'Favorita',
+        badgeGold: true,
+        imagen: 'Images/55.jpg',
+        descripcion: 'Franela negra de corte casual con logotipo frontal de Columbia Sportswear Company en blanco y celeste, más detalle en la manga.',
+        detalles: 'Algodón suave · Estampado frontal y en manga · Versátil y fácil de combinar.',
+        variantLabel: 'Talla',
+        variants: ['S', 'M', 'L', 'XL'],
+        availableVariants: ['L'],
+        colors: [],
+        tipoSvg: 'shirt-basic'
+      },
+      {
+        id: 'fr-06',
+        collection: 'urban',
+        nombre: 'Franela Oso Montaña Blanca',
         categoria: 'Franelas',
         packGrupo: 'urban',
         packRol: 'franela',
         precio: 25.00,
         badge: 'Nuevo',
         badgeGold: false,
-        descripcion: 'Suavidad excepcional y frescura todo el día. Corte regular fit perfecto para combinar con jeans o joggers.',
-        detalles: 'Algodón Pima ultra suave · Regular Fit · Pre-lavada para evitar encogimiento.',
+        imagen: 'Images/56.jpg',
+        descripcion: 'Franela blanca con estampado gráfico frontal en contraste negro que fusiona la silueta de un oso con un diseño de montaña.',
+        detalles: 'Algodón ligero y fresco · Corte casual · Estilo minimalista outdoor.',
         variantLabel: 'Talla',
         variants: ['S', 'M', 'L', 'XL'],
-        colors: [
-          { name: 'Gris Jaspe', hex: '#6E6E73' },
-          { name: 'Azul Marino', hex: '#1D3557' },
-          { name: 'Negro', hex: '#18181B' },
-          { name: 'Vino', hex: '#7F1D3A' }
-        ],
+        availableVariants: ['L', 'XL'],
+        colors: [],
         tipoSvg: 'shirt-basic'
       },
       {
-        id: 'fr-03',
+        id: 'fr-07',
         collection: 'urban',
-        nombre: 'Franela Deportiva Dry-Fit Active',
+        nombre: 'Franela Osaka Dotonbori Pulpo Blanca',
         categoria: 'Franelas',
         packGrupo: 'urban',
         packRol: 'franela',
         precio: 25.00,
-        badge: 'Deportiva',
-        badgeGold: false,
-        descripcion: 'Tela microperforada de secado rápido y tecnología anti-humedad. Ideal para entrenamiento, running o uso diario.',
-        detalles: 'Poliéster técnico microperforado · Secado rápido · Protección UV.',
+        badge: 'Streetwear',
+        badgeGold: true,
+        imagen: 'Images/57.jpg',
+        descripcion: 'Franela blanca de estilo urbano con estampado frontal japonés "Osaka Dotonbori – Drunken Octopus" en rojo y blanco.',
+        detalles: 'Algodón suave · Estampado retro japonés · Corte urbano unisex.',
         variantLabel: 'Talla',
         variants: ['S', 'M', 'L', 'XL'],
-        colors: [
-          { name: 'Azul Eléctrico', hex: '#2563EB' },
-          { name: 'Negro Carbón', hex: '#262626' },
-          { name: 'Rojo Deportivo', hex: '#B91C1C' }
-        ],
+        availableVariants: ['L'],
+        colors: [],
+        tipoSvg: 'shirt-basic'
+      },
+      {
+        id: 'fr-08',
+        collection: 'urban',
+        nombre: 'Franela Jersey Osaka Drunken Octopus',
+        categoria: 'Franelas',
+        packGrupo: 'urban',
+        packRol: 'franela',
+        precio: 25.00,
+        badge: 'Edición Especial',
+        badgeGold: true,
+        imagen: 'Images/58.jpg',
+        descripcion: 'Franela estilo jersey deportivo cuello en V, blanca con hombros en rojo y detalles gráficos en mangas, con estampado Osaka Drunken Octopus.',
+        detalles: 'Tela deportiva ligera · Cuello en V · Diseño sublimado en pecho, hombros y mangas.',
+        variantLabel: 'Talla',
+        variants: ['S', 'M', 'L', 'XL'],
+        availableVariants: ['L'],
+        colors: [],
         tipoSvg: 'shirt-sport'
       },
+      {
+        id: 'fr-09',
+        collection: 'urban',
+        nombre: 'Franela Konnichiwa Soy Sauce Crema',
+        categoria: 'Franelas',
+        packGrupo: 'urban',
+        packRol: 'franela',
+        precio: 25.00,
+        badge: 'Streetwear',
+        badgeGold: false,
+        imagen: 'Images/59.jpg',
+        descripcion: 'Franela en tono blanco hueso con estampado urbano japonés "Konnichiwa!" e ilustración estilo retro de pez rojo con salsa de soya.',
+        detalles: 'Algodón suave · Tono crema/hueso · Estampado gráfico de alta definición.',
+        variantLabel: 'Talla',
+        variants: ['S', 'M', 'L', 'XL'],
+        availableVariants: ['L'],
+        colors: [],
+        tipoSvg: 'shirt-oversize'
+      },
+      {
+        id: 'fr-10',
+        collection: 'urban',
+        nombre: 'Franela California Super Surfer Roja',
+        categoria: 'Franelas',
+        packGrupo: 'urban',
+        packRol: 'franela',
+        precio: 25.00,
+        badge: 'Verano',
+        badgeGold: false,
+        imagen: 'Images/60.jpg',
+        descripcion: 'Franela roja vibrante con estampado retro "California Super Surfer" e ilustración de combi amarilla con tablas de surf.',
+        detalles: 'Algodón fresco · Color rojo intenso · Estampado veraniego a todo color.',
+        variantLabel: 'Talla',
+        variants: ['S', 'M', 'L', 'XL'],
+        availableVariants: ['L'],
+        colors: [],
+        tipoSvg: 'shirt-basic'
+      },
+      {
+        id: 'fr-11',
+        collection: 'urban',
+        nombre: 'Franela Super Cold Sake Gris Jaspe',
+        categoria: 'Franelas',
+        packGrupo: 'urban',
+        packRol: 'franela',
+        precio: 25.00,
+        badge: 'Streetwear',
+        badgeGold: true,
+        imagen: 'Images/61.jpg',
+        descripcion: 'Franela gris jaspe de estilo streetwear con estampado gráfico en negro y rojo "Have You Ever Tried? Super Cold Sake Is Here".',
+        detalles: 'Algodón jaspeado suave · Estampado urbano japonés · Corte cómodo.',
+        variantLabel: 'Talla',
+        variants: ['S', 'M', 'L', 'XL'],
+        availableVariants: ['L'],
+        colors: [],
+        tipoSvg: 'shirt-basic'
+      },
 
-      // --- COLECCIÓN URBAN: MORRALES ($19.00) ---
+      // --- COLECCIÓN URBAN: MORRALES CON CARRUSEL ($19.00) ---
       {
         id: 'mo-01',
         collection: 'urban',
-        nombre: 'Morral Crossbody Sling Tech',
+        nombre: 'Morral Outdoor Quechua Limón 10L',
         categoria: 'Morrales',
         packGrupo: 'urban',
         packRol: 'morral',
         precio: 19.00,
         badge: 'Más vendido',
         badgeGold: true,
-        descripcion: 'Morral cruzado ergonómico y repelente al agua con compartimento para celular, tablet y objetos personales.',
-        detalles: 'Tela Oxford impermeable · Cierres sellados · Correa acolchada ajustable.',
-        variantLabel: 'Tamaño',
-        variants: ['Compacto 4L', 'Mediano 7L'],
-        colors: [
-          { name: 'Negro Ejecutivo', hex: '#1E1C1A' },
-          { name: 'Gris Oxford', hex: '#4B5563' },
-          { name: 'Azul Noche', hex: '#1E3A8A' }
+        imagenes: [
+          'Images/62.jpg',
+          'Images/63.jpg',
+          'Images/64.jpg',
+          'Images/65.jpg',
+          'Images/66.jpg',
+          'Images/67.jpg'
         ],
-        tipoSvg: 'backpack-tech'
+        descripcion: 'Morral compacto y ligero en tono verde limón con base gris oscura y tiradores naranjas. Cuenta con bolsillo frontal de cierre vertical, bolsillo lateral de malla y espalda acolchada transpirable.',
+        detalles: 'Capacidad: 10L · Desliza las fotos para ver todos los detalles · Espalda y correas acolchadas · Ideal para ciudad, paseos o senderismo ligero.',
+        variantLabel: 'Capacidad',
+        variants: ['10L'],
+        colors: [],
+        tipoSvg: 'backpack-classic'
       },
       {
         id: 'mo-02',
         collection: 'urban',
-        nombre: 'Morral Casual Campus Classic',
+        nombre: 'Morral Outdoor Quechua Naranja Arena 10L',
         categoria: 'Morrales',
         packGrupo: 'urban',
         packRol: 'morral',
         precio: 19.00,
         badge: 'Nuevo',
-        badgeGold: false,
-        descripcion: 'Ideal para salidas diarias o estudio. Bolsillos laterales para termos, cierres reforzados y tela de lona resistente.',
-        detalles: 'Lona de alta densidad · Bolsillos laterales porta-termo · Compartimento interior.',
-        variantLabel: 'Tamaño',
-        variants: ['Estándar 10L', 'Grande 14L'],
-        colors: [
-          { name: 'Verde Militar', hex: '#3F5E2A' },
-          { name: 'Beige Arena', hex: '#D6CFC2' },
-          { name: 'Terracota', hex: '#B4532A' },
-          { name: 'Negro', hex: '#1E1C1A' }
+        badgeGold: true,
+        imagenes: [
+          'Images/68.jpg',
+          'Images/69.jpg',
+          'Images/70.jpg',
+          'Images/71.jpg',
+          'Images/72.jpg'
         ],
-        tipoSvg: 'backpack-classic'
-      },
-      {
-        id: 'mo-03',
-        collection: 'urban',
-        nombre: 'Morral Deportivo Travel Lite',
-        categoria: 'Morrales',
-        packGrupo: 'urban',
-        packRol: 'morral',
-        precio: 19.00,
-        badge: 'Ligero',
-        badgeGold: false,
-        descripcion: 'Espacioso y ultraligero con compartimento independiente para calzado y bolsillos de acceso rápido.',
-        detalles: 'Nylon ultraligero · Espalda transpirable · Compartimento inferior ventilado.',
-        variantLabel: 'Tamaño',
-        variants: ['Estándar 12L', 'XL 16L'],
-        colors: [
-          { name: 'Azul Cobalto', hex: '#2563EB' },
-          { name: 'Negro / Rojo', hex: '#27272A' },
-          { name: 'Gris Claro', hex: '#8E959E' }
-        ],
+        descripcion: 'Morral ergonómico en combinación naranja terracota, arena y base café. Incluye bolsillo lateral de malla porta-termo, organizador interior con cierre y espalda acolchada transpirable.',
+        detalles: 'Capacidad: 10L · Desliza las fotos para ver el interior y detalles · Bolsillo porta-botella lateral · Liviano y resistente.',
+        variantLabel: 'Capacidad',
+        variants: ['10L'],
+        colors: [],
         tipoSvg: 'backpack-sport'
       },
 
@@ -3414,100 +3709,16 @@
     ];
 
     // =========================================================
-    // 3. ILUSTRACIONES SVG Y SOPORTE PARA IMÁGENES REALES
+    // 3. ILUSTRACIONES SVG, IMÁGENES Y CARRUSEL DESLIZABLE
     // =========================================================
     function getProductSvg(tipo, colorHex = '#1E1C1A') {
       const isLight = ['#f3f1ec', '#e5e7eb', '#d6cfc2'].includes(String(colorHex).toLowerCase());
       const strokeColor = isLight ? '#9CA3AF' : 'rgba(255,255,255,0.28)';
 
       const svgs = {
-        // --- JOYERÍA PLATA 925 ---
-        'pulsera': `
-          <svg viewBox="0 0 240 200" width="200" height="168" role="img" aria-label="Pulsera Cadena Serpiente">
-            <ellipse cx="120" cy="170" rx="68" ry="10" fill="#1E1C1A" opacity="0.09"/>
-            <ellipse cx="120" cy="102" rx="70" ry="50" fill="none" stroke="url(#sqn-silver-dark)" stroke-width="14"/>
-            <ellipse cx="120" cy="100" rx="70" ry="50" fill="none" stroke="url(#sqn-silver)" stroke-width="11"/>
-            <ellipse cx="120" cy="100" rx="70" ry="50" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-dasharray="2.5 3.5" opacity="0.72"/>
-            <rect x="64" y="131" width="10" height="16" rx="4" transform="rotate(34 69 139)" fill="url(#sqn-silver)" stroke="#6F747C" stroke-width="0.9"/>
-            <rect x="166" y="131" width="10" height="16" rx="4" transform="rotate(-34 171 139)" fill="url(#sqn-silver)" stroke="#6F747C" stroke-width="0.9"/>
-            <rect x="100" y="38" width="40" height="22" rx="11" fill="url(#sqn-silver)" stroke="#6C7179" stroke-width="1.2"/>
-            <rect x="115" y="38" width="10" height="22" fill="url(#sqn-gold)"/>
-            <line x1="106" y1="44" x2="114" y2="44" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" opacity="0.8"/>
-          </svg>`,
-        'bangle': `
-          <svg viewBox="0 0 240 200" width="200" height="168" role="img" aria-label="Pulsera Rígida Corazón">
-            <ellipse cx="120" cy="171" rx="66" ry="9" fill="#1E1C1A" opacity="0.09"/>
-            <ellipse cx="120" cy="105" rx="71" ry="49" fill="none" stroke="url(#sqn-silver-dark)" stroke-width="8.5"/>
-            <ellipse cx="120" cy="103" rx="71" ry="49" fill="none" stroke="url(#sqn-silver)" stroke-width="6.5"/>
-            <path d="M120 79C96 63 87 46 98 34c7-8 17-4 22 4 5-8 15-12 22-4 11 12 2 29-22 45z" fill="url(#sqn-silver)" stroke="#6C7179" stroke-width="1.1"/>
-            <path d="M120 71c-16-11-22-22-14-30 5-5 11-2 14 4 3-6 9-9 14-4 8 8 2 19-14 30z" fill="url(#sqn-rose)" opacity="0.92"/>
-            <circle cx="108" cy="46" r="2.2" fill="#FFFFFF"/><circle cx="120" cy="52" r="2.4" fill="#FFFFFF"/><circle cx="132" cy="46" r="2.2" fill="#FFFFFF"/>
-          </svg>`,
-        'charm-corazon': `
-          <svg viewBox="0 0 240 200" width="200" height="168" role="img" aria-label="Charm Corazón Pavé">
-            <ellipse cx="120" cy="170" rx="52" ry="9" fill="#1E1C1A" opacity="0.1"/>
-            <path d="M129 156C78 122 62 84 82 58c15-19 36-11 47 7 11-18 32-26 47-7 20 26 4 64-47 98z" fill="url(#sqn-silver-dark)" opacity="0.88"/>
-            <path d="M119 154C68 120 52 82 72 56c15-19 36-11 47 7 11-18 32-26 47-7 20 26 4 64-47 98z" fill="url(#sqn-silver)" stroke="#757A82" stroke-width="1.2"/>
-            <path d="M119 144C77 116 64 85 80 64c12-15 28-8 39 7 11-15 27-22 39-7 16 21 3 52-39 80z" fill="#ECEEF1" stroke="#B89763" stroke-width="1" opacity="0.88"/>
-            <circle cx="91" cy="70" r="4" fill="#FFFFFF" stroke="#A6ACB5" stroke-width="0.8"/>
-            <circle cx="119" cy="84" r="4.4" fill="#FFFFFF" stroke="#B89763" stroke-width="0.9"/>
-            <circle cx="147" cy="70" r="4" fill="#FFFFFF" stroke="#A6ACB5" stroke-width="0.8"/>
-            <circle cx="97" cy="94" r="4" fill="#FFFFFF" stroke="#A6ACB5" stroke-width="0.8"/>
-            <circle cx="119" cy="103" r="4.8" fill="#FFFFFF" stroke="#B89763" stroke-width="0.9"/>
-            <circle cx="141" cy="94" r="4" fill="#FFFFFF" stroke="#A6ACB5" stroke-width="0.8"/>
-            <circle cx="119" cy="131" r="3.6" fill="#FFFFFF" stroke="#A6ACB5" stroke-width="0.8"/>
-          </svg>`,
-        'charm-arbol': `
-          <svg viewBox="0 0 240 200" width="200" height="168" role="img" aria-label="Charm Árbol de la Vida">
-            <ellipse cx="120" cy="176" rx="44" ry="8" fill="#1E1C1A" opacity="0.1"/>
-            <rect x="106" y="18" width="28" height="32" rx="11" fill="url(#sqn-silver)" stroke="#6F757D" stroke-width="1.2"/>
-            <rect x="114" y="25" width="12" height="18" rx="6" fill="#F3EFEA" stroke="#8C929C" stroke-width="0.9"/>
-            <rect x="106" y="38" width="28" height="5" fill="url(#sqn-gold)"/>
-            <circle cx="120" cy="116" r="53" fill="url(#sqn-silver)" stroke="#6F757D" stroke-width="1.2"/>
-            <circle cx="120" cy="116" r="46" fill="url(#sqn-rose)"/>
-            <circle cx="120" cy="116" r="41" fill="url(#sqn-pearl)"/>
-            <path d="M120 154v-46M120 128c-12-6-22-14-26-26M120 125c12-6 23-13 27-25M120 112c-9-9-16-19-14-28M120 110c9-9 16-18 14-28" fill="none" stroke="#96654A" stroke-width="3.2" stroke-linecap="round"/>
-            <circle cx="93" cy="98" r="4.2" fill="url(#sqn-gold)"/><circle cx="115" cy="82" r="4.3" fill="url(#sqn-gold)"/><circle cx="141" cy="91" r="4" fill="#FFFFFF" stroke="#B89763" stroke-width="0.8"/>
-          </svg>`,
-        'charm-murano': `
-          <svg viewBox="0 0 240 200" width="200" height="168" role="img" aria-label="Charm Murano">
-            <ellipse cx="120" cy="171" rx="50" ry="9" fill="#1E1C1A" opacity="0.11"/>
-            <circle cx="120" cy="100" r="56" fill="url(#sqn-murano)" stroke="#0E1A2B" stroke-width="1"/>
-            <polygon points="120,44 156,64 142,100 120,76 98,100 84,64" fill="#FFFFFF" opacity="0.14"/>
-            <circle cx="120" cy="100" r="24" fill="url(#sqn-silver)" stroke="#6F757D" stroke-width="1.2"/>
-            <circle cx="120" cy="100" r="15" fill="#EDE7DE" stroke="#5A6069" stroke-width="1.5"/>
-          </svg>`,
-        'clip': `
-          <svg viewBox="0 0 240 200" width="200" height="168" role="img" aria-label="Clip">
-            <ellipse cx="120" cy="171" rx="44" ry="8" fill="#1E1C1A" opacity="0.1"/>
-            <rect x="82" y="38" width="84" height="122" rx="34" fill="url(#sqn-silver-dark)"/>
-            <rect x="74" y="36" width="84" height="122" rx="34" fill="url(#sqn-silver)" stroke="#70767F" stroke-width="1.2"/>
-            <rect x="98" y="36" width="36" height="122" rx="6" fill="#FAF9F7" stroke="url(#sqn-gold)" stroke-width="2.5"/>
-            <circle cx="116" cy="56" r="5" fill="#FFFFFF" stroke="#9FA6B0" stroke-width="1"/>
-            <circle cx="116" cy="82" r="5.5" fill="#FFFFFF" stroke="#B89763" stroke-width="1"/>
-            <circle cx="116" cy="108" r="5.5" fill="#FFFFFF" stroke="#B89763" stroke-width="1"/>
-            <circle cx="116" cy="134" r="5" fill="#FFFFFF" stroke="#9FA6B0" stroke-width="1"/>
-          </svg>`,
-        'separador': `
-          <svg viewBox="0 0 240 200" width="200" height="168" role="img" aria-label="Clip Oro Rosa">
-            <ellipse cx="120" cy="171" rx="40" ry="8" fill="#1E1C1A" opacity="0.1"/>
-            <ellipse cx="125" cy="99" rx="34" ry="60" fill="none" stroke="url(#sqn-silver)" stroke-width="14"/>
-            <ellipse cx="116" cy="99" rx="34" ry="60" fill="none" stroke="url(#sqn-rose)" stroke-width="16"/>
-            <ellipse cx="116" cy="99" rx="34" ry="60" fill="none" stroke="#FFFFFF" stroke-width="1.4" stroke-dasharray="1.5 6" opacity="0.78"/>
-          </svg>`,
-        'cadena': `
-          <svg viewBox="0 0 240 200" width="200" height="168" role="img" aria-label="Cadena de Seguridad">
-            <ellipse cx="120" cy="172" rx="64" ry="8" fill="#1E1C1A" opacity="0.09"/>
-            <path d="M62 96C62 162 178 162 178 96" fill="none" stroke="url(#sqn-silver-dark)" stroke-width="5" stroke-dasharray="5 3.5"/>
-            <path d="M62 95C62 161 178 161 178 95" fill="none" stroke="url(#sqn-silver)" stroke-width="3.4" stroke-dasharray="5 3.5"/>
-            <rect x="46" y="46" width="32" height="52" rx="14" fill="url(#sqn-silver)" stroke="#6F757D" stroke-width="1.2"/>
-            <rect x="46" y="69" width="32" height="7" fill="url(#sqn-gold)"/>
-            <rect x="162" y="46" width="32" height="52" rx="14" fill="url(#sqn-silver)" stroke="#6F757D" stroke-width="1.2"/>
-            <rect x="162" y="69" width="32" height="7" fill="url(#sqn-gold)"/>
-            <path d="M120 163c-8-6-11-11-7-16 3-3 6-1 7 2 1-3 4-5 7-2 4 5 1 10-7 16z" fill="url(#sqn-rose)" stroke="#96654A" stroke-width="0.9"/>
-          </svg>`,
-
-        // --- COLECCIÓN URBAN (DINÁMICOS POR COLOR) ---
+        'pulsera': `<svg viewBox="0 0 240 200" width="200" height="168"><ellipse cx="120" cy="170" rx="68" ry="10" fill="#1E1C1A" opacity="0.09"/><ellipse cx="120" cy="102" rx="70" ry="50" fill="none" stroke="url(#sqn-silver-dark)" stroke-width="14"/><ellipse cx="120" cy="100" rx="70" ry="50" fill="none" stroke="url(#sqn-silver)" stroke-width="11"/></svg>`,
+        'clip': `<svg viewBox="0 0 240 200" width="200" height="168"><rect x="74" y="36" width="84" height="122" rx="34" fill="url(#sqn-silver)" stroke="#70767F" stroke-width="1.2"/></svg>`,
+        'charm-corazon': `<svg viewBox="0 0 240 200" width="200" height="168"><path d="M119 154C68 120 52 82 72 56c15-19 36-11 47 7 11-18 32-26 47-7 20 26 4 64-47 98z" fill="url(#sqn-silver)" stroke="#757A82" stroke-width="1.2"/></svg>`,
         'thermo-tumbler': `
           <svg viewBox="0 0 200 200" width="175" height="175" role="img" aria-label="Termo Quencher">
             <rect x="96" y="12" width="8" height="35" rx="3" fill="#E2E8F0" stroke="#94A3B8" stroke-width="1.5"/>
@@ -3559,66 +3770,61 @@
             <rect x="76" y="30" width="48" height="18" rx="6" fill="#1E293B"/>
             <rect x="66" y="48" width="68" height="130" rx="18" fill="${colorHex}" fill-opacity="0.84" stroke="${colorHex}" stroke-width="2"/>
             <rect x="78" y="64" width="8" height="96" rx="4" fill="rgba(255,255,255,0.32)"/>
-          </svg>`,
-        'backpack-tech': `
-          <svg viewBox="0 0 200 200" width="175" height="175" role="img" aria-label="Morral Tech">
-            <path d="M84 34 C84 18, 116 18, 116 34" fill="none" stroke="#1E1C1A" stroke-width="7" stroke-linecap="round"/>
-            <path d="M54 70 C54 40, 146 40, 146 70 L150 164 C150 176, 140 182, 128 182 L72 182 C60 182, 50 176, 50 164 Z" fill="${colorHex}" stroke="${strokeColor}" stroke-width="2"/>
-            <rect x="64" y="108" width="72" height="58" rx="12" fill="${colorHex}" stroke="rgba(0,0,0,0.22)" stroke-width="2"/>
-            <line x1="72" y1="122" x2="128" y2="122" stroke="rgba(255,255,255,0.45)" stroke-width="3" stroke-linecap="round"/>
-            <rect x="90" y="82" width="20" height="9" rx="3" fill="#DFCFAF"/>
-          </svg>`,
-        'backpack-classic': `
-          <svg viewBox="0 0 200 200" width="175" height="175" role="img" aria-label="Morral Classic">
-            <path d="M84 34 C84 18, 116 18, 116 34" fill="none" stroke="#1E1C1A" stroke-width="7" stroke-linecap="round"/>
-            <rect x="40" y="114" width="15" height="44" rx="6" fill="${colorHex}" opacity="0.82"/>
-            <rect x="145" y="114" width="15" height="44" rx="6" fill="${colorHex}" opacity="0.82"/>
-            <path d="M52 72 C52 40, 148 40, 148 72 L152 164 C152 176, 142 182, 130 182 L70 182 C58 182, 48 176, 48 164 Z" fill="${colorHex}" stroke="${strokeColor}" stroke-width="2"/>
-            <rect x="66" y="114" width="68" height="52" rx="10" fill="${colorHex}" stroke="rgba(0,0,0,0.2)" stroke-width="2"/>
-            <rect x="88" y="84" width="24" height="10" rx="3" fill="rgba(255,255,255,0.82)"/>
-          </svg>`,
-        'backpack-sport': `
-          <svg viewBox="0 0 200 200" width="175" height="175" role="img" aria-label="Morral Sport">
-            <path d="M84 34 C84 18, 116 18, 116 34" fill="none" stroke="#1E1C1A" stroke-width="7" stroke-linecap="round"/>
-            <path d="M52 72 C52 42, 148 42, 148 72 L152 164 C152 176, 142 182, 130 182 L70 182 C58 182, 48 176, 48 164 Z" fill="${colorHex}" stroke="${strokeColor}" stroke-width="2"/>
-            <path d="M64 76 L136 76" stroke="rgba(255,255,255,0.4)" stroke-width="3" stroke-linecap="round"/>
-            <rect x="66" y="110" width="68" height="54" rx="12" fill="${colorHex}" stroke="rgba(0,0,0,0.22)" stroke-width="2"/>
-          </svg>`,
-        'shirt-oversize': `
-          <svg viewBox="0 0 200 200" width="175" height="175" role="img" aria-label="Franela Oversize">
-            <path d="M70 34 L130 34 L172 64 L154 98 L138 86 L138 176 L62 176 L62 86 L46 98 L28 64 Z" fill="${colorHex}" stroke="${strokeColor}" stroke-width="2" stroke-linejoin="round"/>
-            <path d="M76 34 C82 52, 118 52, 124 34" fill="#E8E1D7" stroke="${strokeColor}" stroke-width="2"/>
-            <rect x="110" y="72" width="16" height="18" rx="2" fill="rgba(0,0,0,0.1)" stroke="rgba(255,255,255,0.25)" stroke-width="1"/>
-          </svg>`,
-        'shirt-basic': `
-          <svg viewBox="0 0 200 200" width="175" height="175" role="img" aria-label="Franela Básica">
-            <path d="M72 34 L128 34 L166 62 L150 92 L134 82 L134 174 L66 174 L66 82 L50 92 L34 62 Z" fill="${colorHex}" stroke="${strokeColor}" stroke-width="2" stroke-linejoin="round"/>
-            <path d="M76 34 C82 52, 118 52, 124 34" fill="#E8E1D7" stroke="${strokeColor}" stroke-width="2"/>
-          </svg>`,
-        'shirt-sport': `
-          <svg viewBox="0 0 200 200" width="175" height="175" role="img" aria-label="Franela Deportiva">
-            <path d="M72 34 L128 34 L166 62 L150 92 L134 82 L134 174 L66 174 L66 82 L50 92 L34 62 Z" fill="${colorHex}" stroke="${strokeColor}" stroke-width="2" stroke-linejoin="round"/>
-            <path d="M76 34 C82 52, 118 52, 124 34" fill="#E8E1D7" stroke="${strokeColor}" stroke-width="2"/>
-            <path d="M110 74 L124 74 L119 82 L105 82 Z" fill="rgba(255,255,255,0.55)"/>
           </svg>`
       };
 
       return svgs[tipo] || svgs['pulsera'];
     }
 
-    function getProductMedia(prod, colorHex = '#1E1C1A') {
+    function getProductMedia(prod, colorHex = '#1E1C1A', isThumb = false) {
+      if (prod.imagenes && prod.imagenes.length > 1) {
+        if (isThumb) {
+          return `<img src="${prod.imagenes[0]}" alt="${escapeHtml(prod.nombre)}" loading="lazy" />`;
+        }
+        return `
+          <div class="carousel-wrap">
+            <button type="button" class="carousel-btn prev" data-carousel-dir="-1" aria-label="Foto anterior">&#8249;</button>
+            <div class="carousel-track">
+              ${prod.imagenes.map((src, i) => `
+                <div class="carousel-slide">
+                  <img src="${src}" alt="${escapeHtml(prod.nombre)} - vista ${i + 1}" loading="lazy" />
+                </div>
+              `).join('')}
+            </div>
+            <button type="button" class="carousel-btn next" data-carousel-dir="1" aria-label="Foto siguiente">&#8250;</button>
+            <div class="carousel-dots">
+              ${prod.imagenes.map((_, i) => `
+                <button type="button" class="carousel-dot ${i === 0 ? 'active' : ''}" data-carousel-idx="${i}" aria-label="Ir a foto ${i + 1}"></button>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }
       if (prod.imagen) {
         return `<img src="${prod.imagen}" alt="${escapeHtml(prod.nombre)}" loading="lazy" />`;
       }
       return getProductSvg(prod.tipoSvg, colorHex);
     }
 
+    function bindCarouselScrollSync(root = document) {
+      root.querySelectorAll('.carousel-track').forEach(track => {
+        track.addEventListener('scroll', () => {
+          const wrap = track.closest('.carousel-wrap');
+          if (!wrap) return;
+          const idx = Math.round(track.scrollLeft / Math.max(1, track.clientWidth));
+          wrap.querySelectorAll('.carousel-dot').forEach((dot, i) => {
+            dot.classList.toggle('active', i === idx);
+          });
+        }, { passive: true });
+      });
+    }
+
     // =========================================================
     // 4. ESTADO DE LA APLICACIÓN Y PERSISTENCIA
     // =========================================================
     let state = {
-      collection: 'joyeria', // 'joyeria' | 'urban' | 'todas'
-      packTab: 'joyeria',    // 'joyeria' | 'urban'
+      collection: 'joyeria',
+      packTab: 'joyeria',
       category: 'Todas',
       search: '',
       sort: 'featured',
@@ -3626,7 +3832,6 @@
       cart: loadCart()
     };
 
-    // Inicializar selecciones por defecto (color 0 y primera talla disponible)
     PRODUCTOS.forEach(p => {
       const defaultVar = p.availableVariants && p.availableVariants.length
         ? p.availableVariants[0]
@@ -3798,7 +4003,7 @@
           <div class="hero-eyebrow">Colección Urban · Estilo Diario</div>
           <h1>Equipa tu día con <em>diseño y funcionalidad</em></h1>
           <p class="hero-lead">
-            Termos térmicos, botellas sport, morrales urbanos y franelas premium. Combina tus favoritos y desbloquea el Combo Especial automáticamente.
+            Termos térmicos, botellas sport, morrales urbanos y franelas con estilo. Combina tus favoritos y desbloquea el Combo Especial automáticamente.
           </p>
           <div class="hero-recipe">
             <span>1 Termo / Sport</span><span class="plus">+</span>
@@ -3828,13 +4033,13 @@
             <div class="hero-cat-icon"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M8 7V5a4 4 0 0 1 8 0v2"/><rect x="4" y="7" width="16" height="14" rx="4"/></svg></div>
             <h3>Morrales</h3>
             <span class="hero-cat-price">US$ 19.00</span>
-            <span class="hero-cat-note">Impermeables y casuales</span>
+            <span class="hero-cat-note">Quechua 10L Outdoor</span>
           </button>
           <button type="button" class="hero-cat-card" data-jump-col="urban" data-jump-cat="Franelas">
             <div class="hero-cat-icon"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M8 4h8l4 4-3 3-2-1v10H9V10l-2 1-3-3z"/></svg></div>
             <h3>Franelas</h3>
             <span class="hero-cat-price">US$ 25.00</span>
-            <span class="hero-cat-note">Algodón premium S–XL</span>
+            <span class="hero-cat-note">Estampados urbanos</span>
           </button>
         `;
       } else {
@@ -3872,7 +4077,7 @@
             <div class="hero-cat-icon"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/></svg></div>
             <h3>Charms</h3>
             <span class="hero-cat-price">US$ 12.50</span>
-            <span class="hero-cat-note">Luna, Árbol y Vaquero</span>
+            <span class="hero-cat-note">Luna, Árbol y Ojo Turco</span>
           </button>
           <button type="button" class="hero-cat-card" data-jump-col="joyeria" data-jump-cat="Cadenas de Seguridad">
             <div class="hero-cat-icon"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 10c0 6 14 6 14 0"/><circle cx="5" cy="8" r="2"/><circle cx="19" cy="8" r="2"/></svg></div>
@@ -3890,7 +4095,6 @@
       const panel = document.getElementById('packPanel');
       panel.classList.toggle('is-unlocked', activePack.unlocked);
 
-      // Tabs del constructor
       document.getElementById('packTabJoyeria').classList.toggle('active', state.packTab === 'joyeria');
       document.getElementById('packTabUrban').classList.toggle('active', state.packTab === 'urban');
 
@@ -3921,7 +4125,6 @@
       document.getElementById('packProgressFill').style.width = `${activePack.porcentajeProgreso}%`;
       document.getElementById('packProgressBar').setAttribute('aria-valuenow', String(activePack.porcentajeProgreso));
 
-      // 3 Slots clicables
       document.getElementById('packSlots').innerHTML = activePack.roles.map(role => {
         const meta = activePack.rule.meta[role];
         const reqCount = activePack.req[role];
@@ -4018,7 +4221,7 @@
       const titles = {
         joyeria: 'Catálogo Joyería Plata 925',
         urban: 'Catálogo Colección Urban',
-        todas: 'Catálogo Completo (57 Piezas)'
+        todas: `Catálogo Completo (${PRODUCTOS.length} Piezas)`
       };
       document.getElementById('catalogTitle').textContent = titles[state.collection];
     }
@@ -4062,8 +4265,8 @@
         const sel = state.selections[prod.id];
         const activeColor = prod.colors.length ? prod.colors[sel.colorIndex] : null;
         const packEval = all[prod.packGrupo];
+        const hasCarousel = Array.isArray(prod.imagenes) && prod.imagenes.length > 1;
 
-        // Chip de progreso del pack/combo
         let chipHtml = '';
         if (prod.packRol === 'extra') {
           chipHtml = `<span class="pack-chip is-extra">Complemento opcional</span>`;
@@ -4076,7 +4279,6 @@
             : `<span class="pack-chip">Cuenta ${label} (${curC}/${reqC})</span>`;
         }
 
-        // Swatches de color (Urban)
         const colorsHtml = prod.colors.length ? `
           <div class="color-block">
             <div class="variant-header">
@@ -4092,7 +4294,6 @@
             </div>
           </div>` : '';
 
-        // Tallas / Capacidades
         const variantsHtml = prod.variants.length ? `
           <div class="size-block">
             <span class="size-label">${escapeHtml(prod.variantLabel)}:</span>
@@ -4110,7 +4311,7 @@
 
         return `
           <article class="card">
-            <div class="card-media" data-open-modal="${prod.id}">
+            <div class="card-media ${hasCarousel ? 'has-carousel' : ''}" data-open-modal="${prod.id}">
               ${prod.badge ? `<span class="badge ${prod.badgeGold ? 'badge-gold' : ''}">${escapeHtml(prod.badge)}</span>` : ''}
               <div class="media-inner">${getProductMedia(prod, activeColor ? activeColor.hex : '#1E1C1A')}</div>
               <button type="button" class="quick-view-btn" data-open-modal="${prod.id}">Vista rápida</button>
@@ -4132,6 +4333,8 @@
           </article>
         `;
       }).join('');
+
+      bindCarouselScrollSync(grid);
     }
 
     // =========================================================
@@ -4194,7 +4397,6 @@
       const totalQty = state.cart.reduce((s, i) => s + i.cantidad, 0);
       document.getElementById('cartCount').textContent = totalQty;
 
-      // Cajas de estado de los packs activos dentro de la bolsa
       const packsContainer = document.getElementById('cartPacksContainer');
       const packsToShow = [];
       if (all.joyeria.piezasListas > 0 || state.collection === 'joyeria') packsToShow.push(all.joyeria);
@@ -4238,7 +4440,7 @@
 
           return `
             <div class="bag-item">
-              <div class="bag-thumb">${getProductMedia(prod, item.colorHex)}</div>
+              <div class="bag-thumb">${getProductMedia(prod, item.colorHex, true)}</div>
               <div class="bag-info">
                 <h4>${escapeHtml(prod.nombre)}</h4>
                 <div class="bag-meta">${escapeHtml(metaParts.join(' · '))}</div>
@@ -4301,7 +4503,7 @@
       let msg = `✨ *NUEVO PEDIDO — ${CONFIG.nombreTienda.toUpperCase()}*\n\n`;
       msg += `👤 *Cliente:* ${name}\n`;
       msg += `🚚 *Entrega:* ${delivery}\n`;
-      msg += `📍 *Dirección:* ${address}\n`;
+      msg += `📍 *Comuna/Dirección:* ${address}\n`;
       msg += `💳 *Método de Pago:* ${payment}\n\n`;
       msg += `🛍️ *Detalle de productos:*\n`;
 
@@ -4369,7 +4571,8 @@
           </div>
         </div>` : '';
 
-      document.getElementById('modalBody').innerHTML = `
+      const modalBody = document.getElementById('modalBody');
+      modalBody.innerHTML = `
         <div class="modal-grid">
           <div class="modal-media">${getProductMedia(prod, activeColor ? activeColor.hex : '#1E1C1A')}</div>
           <div class="modal-info">
@@ -4385,6 +4588,7 @@
         </div>
       `;
 
+      bindCarouselScrollSync(modalBody);
       document.getElementById('productModal').classList.add('open');
       document.getElementById('productModal').setAttribute('aria-hidden', 'false');
       syncBodyScroll();
@@ -4525,6 +4729,31 @@
       });
 
       document.body.addEventListener('click', e => {
+        // Controles del carrusel (evitan abrir el modal)
+        const carDir = e.target.closest('[data-carousel-dir]');
+        if (carDir) {
+          e.stopPropagation();
+          const wrap = carDir.closest('.carousel-wrap');
+          const track = wrap ? wrap.querySelector('.carousel-track') : null;
+          if (track) {
+            const dir = Number(carDir.dataset.carouselDir);
+            track.scrollBy({ left: dir * track.clientWidth, behavior: 'smooth' });
+          }
+          return;
+        }
+
+        const carDot = e.target.closest('[data-carousel-idx]');
+        if (carDot) {
+          e.stopPropagation();
+          const wrap = carDot.closest('.carousel-wrap');
+          const track = wrap ? wrap.querySelector('.carousel-track') : null;
+          if (track) {
+            const idx = Number(carDot.dataset.carouselIdx);
+            track.scrollTo({ left: idx * track.clientWidth, behavior: 'smooth' });
+          }
+          return;
+        }
+
         const catBtn = e.target.closest('[data-category]');
         if (catBtn) {
           state.category = catBtn.dataset.category;
@@ -4602,6 +4831,7 @@
       initLogos();
       initEvents();
       document.getElementById('yearNow').textContent = new Date().getFullYear();
+      document.getElementById('tabVerTodo').textContent = `Ver Todo (${PRODUCTOS.length})`;
       switchCollection('joyeria');
     });
   </script>
