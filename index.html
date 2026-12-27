@@ -3933,6 +3933,7 @@
         tipoSvg: 'backpack-sport'
       },
 
+      
       // --- COLECCIÓN URBAN: TERMOS ($18.00) ---
       {
         id: 'th-01',
@@ -3940,7 +3941,7 @@
         nombre: 'Termo Vaso Acero Inoxidable con Asa',
         categoria: 'Termos',
         packGrupo: 'urban',
-        packRol: 'termo',
+        packRol: null,
         precio: 18.00,
         badge: 'Más vendido',
         badgeGold: true,
@@ -3969,7 +3970,7 @@
         nombre: 'Termo TYESO 750 ml/25 oz',
         categoria: 'Termos',
         packGrupo: 'urban',
-        packRol: 'termo',
+        packRol: null,
         precio: 22.00,
         badge: 'Nuevo',
         badgeGold: true,
@@ -4594,9 +4595,12 @@
         const hasCarousel = activeFotos.length > 1;
 
         let chipHtml = '';
-        if (prod.packRol === 'extra') {
+        if (!prod.packRol) {
+          chipHtml = '';
+        } else if (prod.packRol === 'extra') {
           chipHtml = `<span class="pack-chip is-extra">Complemento opcional</span>`;
         } else {
+          
           const reqC = packEval.req[prod.packRol];
           const curC = packEval.qty[prod.packRol];
           const label = prod.packGrupo === 'joyeria' ? 'Pack' : 'Combo';
