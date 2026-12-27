@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-  <style>
+  <script type="text/javascript" src="https://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=ma7N9O2Qvsw8V6R2iHq7rUXYKPWIp00mrgwct90S3eM74auPPwxidOncHoNq6E1o7T7lRiFRNXZ3F3bOS84y05VGSqKS4gUZhfJ4h8Qan9Qa2qWjFJ8fU1wap5lcmcfCbHRkNKVELwq-BLm-PpS2sl2Rg6NbjU_-i4p5bUkgT1NrvgIXRRNLQyNpzScgPyPgGMZjrlSOTVjQ4xOSziDf0JHPzc6fNqLQ5GNv2S-xSqXfWoR5wIgcNpYV9UxJ6yLFqzEPfFC9utLa478KKxwCEf75AX0vKSaNW90qWTZBdznPQuRgQsMu1ev6ixc2Epp2XTQ1MTGbvcymlwWZgaCT7Q" charset="UTF-8"></script><link rel="stylesheet" crossorigin="anonymous" href="https://gc.kis.v2.scr.kaspersky-labs.com/E3E8934C-235A-4B0E-825A-35A08381A191/abn/main.css?attr=aHR0cHM6Ly9jb250cmlidXRpb24udXNlcmNvbnRlbnQuZ29vZ2xlLmNvbS9kb3dubG9hZD9jPUNneGlZWEprWDNOMGIzSmhaMlVTVUJJTmNtVnpjRzl1YzJWZlpHRjBZUm9fQ2pBMVlqWmtaakl3WXpKaVptWXpNMk15TURBd05qWXpPV0l3WWpnNU4yTmlaVEF4WW1NeU5qTmtaRFV5TWpFd1pUa1NDeElIRUpiWmt2N2VBUmdCJmZpbGVuYW1lPWluZGV4X2xpbXBpby5odG1sJm9waT0xMDMxMzUwNTA"/><style>
     :root {
       --bg: #FAF9F7;
       --surface: #FFFFFF;
@@ -1300,6 +1300,22 @@
       gap: 10px;
     }
 
+    .card-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card-actions .qty-box {
+      height: 36px;
+      border-radius: 10px;
+    }
+
+    .card-actions .qty-btn {
+      width: 28px;
+      height: 100%;
+    }
+
     .price {
       font-size: 1.12rem;
       font-weight: 700;
@@ -2314,14 +2330,14 @@
           </div>
         </div>
         <div>
-          <label class="field-label" for="clientAddress">Comuna / Dirección *</label>
-          <input type="text" id="clientAddress" placeholder="Ej: Providencia, Santiago / Agencia..." required />
+          <label class="field-label" for="clientAddress">Dirección *</label>
+          <input type="text" id="clientAddress" placeholder="Ej: Chacao. Caracas / Sector..." required />
         </div>
         <div>
           <label class="field-label" for="clientNote">Nota adicional (opcional)</label>
-          <textarea id="clientNote" rows="2" placeholder="Ej: Es para regalo, horario de entrega..."></textarea>
+          <textarea id="clientNote" rows="2" placeholder="Ej: Entregar desde las 6:00 PM..."></textarea>
         </div>
-        <div class="form-error" id="formError">Por favor completa tu nombre y comuna/dirección para continuar.</div>
+        <div class="form-error" id="formError">Por favor completa tu nombre y dirección para continuar.</div>
       </form>
     </div>
 
@@ -4136,7 +4152,8 @@
         : (p.variants && p.variants.length ? p.variants[0] : '');
       state.selections[p.id] = {
         colorIndex: 0,
-        variant: defaultVar
+        variant: defaultVar,
+        qty: 1
       };
     });
 
@@ -4636,7 +4653,14 @@
               ${variantsHtml}
               <div class="card-footer">
                 <span class="price">${formatUSD(prod.precio)}</span>
-                <button type="button" class="add-btn" data-add-prod="${prod.id}">Agregar</button>
+                <div class="card-actions">
+                  <div class="qty-box">
+                    <button type="button" class="qty-btn" data-card-qty-prod="${prod.id}" data-card-qty-delta="-1" aria-label="Disminuir cantidad">−</button>
+                    <span class="qty-val">${sel.qty || 1}</span>
+                    <button type="button" class="qty-btn" data-card-qty-prod="${prod.id}" data-card-qty-delta="1" aria-label="Aumentar cantidad">+</button>
+                  </div>
+                  <button type="button" class="add-btn" data-add-prod="${prod.id}">Agregar</button>
+                </div>
               </div>
             </div>
           </article>
@@ -4658,9 +4682,10 @@
       const variant = sel.variant || '';
       const key = `${prodId}|${color ? color.name : ''}|${variant}`;
 
+      const qtyToAdd = sel.qty || 1;
       const existing = state.cart.find(i => i.key === key);
       if (existing) {
-        existing.cantidad += 1;
+        existing.cantidad += qtyToAdd;
       } else {
         state.cart.push({
           key,
@@ -4668,9 +4693,10 @@
           colorName: color ? color.name : '',
           colorHex: color ? color.hex : '#1E1C1A',
           variant,
-          cantidad: 1
+          cantidad: qtyToAdd
         });
       }
+      sel.qty = 1;
 
       saveCart();
       if (prod.packGrupo && state.packTab !== prod.packGrupo) {
@@ -4683,7 +4709,7 @@
       badge.classList.add('bump');
       setTimeout(() => badge.classList.remove('bump'), 220);
 
-      showToast(`Agregado: ${prod.nombre}${color ? ` (${color.name})` : ''}${variant ? ` · ${variant}` : ''}`);
+      showToast(`Agregado: ${qtyToAdd > 1 ? qtyToAdd + ' x ' : ''}${prod.nombre}${color ? ` (${color.name})` : ''}${variant ? ` · ${variant}` : ''}`);
     }
 
     function updateQty(index, delta) {
@@ -4813,7 +4839,7 @@
       let msg = `✨ *NUEVO PEDIDO — ${CONFIG.nombreTienda.toUpperCase()}*\n\n`;
       msg += `👤 *Cliente:* ${name}\n`;
       msg += `🚚 *Entrega:* ${delivery}\n`;
-      msg += `📍 *Comuna/Dirección:* ${address}\n`;
+      msg += `📍 *Dirección:* ${address}\n`;
       msg += `💳 *Método de Pago:* ${payment}\n\n`;
       msg += `🛍️ *Detalle de productos:*\n`;
 
@@ -5102,6 +5128,16 @@
           state.selections[pid].variant = varBtn.dataset.varVal;
           renderProducts();
           if (activeModalProdId === pid) openModal(pid);
+          return;
+        }
+
+        const cardQtyBtn = e.target.closest('[data-card-qty-prod]');
+        if (cardQtyBtn) {
+          const pid = cardQtyBtn.dataset.cardQtyProd;
+          const delta = Number(cardQtyBtn.dataset.cardQtyDelta);
+          const current = state.selections[pid].qty || 1;
+          state.selections[pid].qty = Math.max(1, current + delta);
+          renderProducts();
           return;
         }
 
