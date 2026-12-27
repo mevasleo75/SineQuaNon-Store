@@ -4861,57 +4861,84 @@
     }
 
     function sendWhatsAppOrder() {
-      if (!state.cart.length) {
-        showToast('Agrega al menos un producto antes de enviar.');
-        return;
-      }
+  if (!state.cart.length) {
+    showToast('Agrega al menos un producto antes de enviar.');
+    return;
+  }
 
-      const name = document.getElementById('clientName').value.trim();
-      const address = document.getElementById('clientAddress').value.trim();
-      const delivery = document.getElementById('deliveryMethod').value;
-      const payment = document.getElementById('paymentMethod').value;
-      const note = document.getElementById('clientNote').value.trim();
-      const errEl = document.getElementById('formError');
+  const name = document.getElementById('clientName').value.trim();
+  const address = document.getElementById('clientAddress').value.trim();
+  const delivery = document.getElementById('deliveryMethod').value;
+  const payment = document.getElementById('paymentMethod').value;
+  const note = document.getElementById('clientNote').value.trim();
+  const errEl = document.getElementById('formError');
 
-      if (!name || !address) {
-        errEl.classList.add('visible');
-        return;
-      }
-      errEl.classList.remove('visible');
+  if (!name || !address) {
+    errEl.classList.add('visible');
+    return;
+  }
+  errEl.classList.remove('visible');
 
-      const all = calculateAllPacks();
-      let msg = `✨ *NUEVO PEDIDO — ${CONFIG.nombreTienda.toUpperCase()}*\n\n`;
-      msg += `👤 *Cliente:* ${name}\n`;
-      msg += `🚚 *Entrega:* ${delivery}\n`;
-      msg += `📍 *Dirección:* ${address}\n`;
-      msg += `💳 *Método de Pago:* ${payment}\n\n`;
-      msg += `🛍️ *Detalle de productos:*\n`;
+  const all = calculateAllPacks();
+  let msg = `✨ *NUEVO PEDIDO — ${CONFIG.nombreTienda.toUpperCase()}*\n\n`;
+  msg += `👤 *Cliente:* ${name}\n`;
+  msg += `🚚 *Entrega:* ${delivery}\n`;
+  msg += `📍 *Dirección:* ${address}\n`;
+  msg += `💳 *Método de Pago:* ${payment}\n\n`;
+  msg += `🛍️ *Detalle de productos:*\n`;
 
-      state.cart.forEach((item, i) => {
-        const prod = PRODUCTOS.find(p => p.id === item.id);
-        if (!prod) return;
-        const details = [item.colorName, item.variant].filter(Boolean).join(' · ');
-        msg += `${i + 1}. ${item.cantidad} x ${prod.nombre}${details ? ` (${details})` : ''} — ${formatUSD(prod.precio * item.cantidad)}\n`;
-      });
+  state.cart.forEach((item, i) => {
+    const prod = PRODUCTOS.find(p => p.id === item.id);
+    if (!prod) return;
+    const details = [item.colorName, item.variant].filter(Boolean).join(' · ');
+    msg += `${i + 1}. ${item.cantidad} x ${prod.nombre}${details ? ` (${details})` : ''} — ${formatUSD(prod.precio * item.cantidad)}\n`;
+  });
 
-      msg += `\n🧾 *Subtotal regular:* ${formatUSD(all.subtotalRegular)}\n`;
-      if (all.joyeria.ahorro > 0) {
-        msg += `💎 *Descuento Pack Joyería 925 (${all.joyeria.pctDescuento}%):* -${formatUSD(all.joyeria.ahorro)}\n`;
-      }
-      if (all.urban.ahorro > 0) {
-        msg += `🎒 *Descuento Combo Urban (${all.urban.pctDescuento}%):* -${formatUSD(all.urban.ahorro)}\n`;
-      }
-      msg += `💰 *TOTAL A PAGAR: ${formatUSD(all.totalFinal)}*\n`;
-      if (note) msg += `\n📝 *Nota:* ${note}\n`;
+  msg += `\n🧾 *Subtotal regular:* ${formatUSD(all.subtotalRegular)}\n`;
+  if (all.joyeria.ahorro > 0) {
+    msg += `💎 *Descuento Pack Joyería 925 (${all.joyeria.pctDescuento}%):* -${formatUSD(all.joyeria.ahorro)}\n`;
+  }
+  if (all.urban.ahorro > 0) {
+    msg += `🎒 *Descuento Combo Urban (${all.urban.pctDescuento}%):* -${formatUSD(all.urban.ahorro)}\n`;
+  }
+  msg += `💰 *TOTAL A PAGAR: ${formatUSD(all.totalFinal)}*\n`;
+  if (note) msg += `\n📝 *Nota:* ${note}\n`;
 
-      const waUrl = `https://wa.me/${CONFIG.telefonoWhatsApp}?text=${encodeURIComponent(msg)}`;
+  const waUrl = `https://wa.me/${CONFIG.telefonoWhatsApp}?text=${encodeURIComponent(msg)}`;
 
-      document.getElementById('waPreviewText').textContent = msg;
-      document.getElementById('reopenWaLink').href = waUrl;
-      closeCart();
-      openConfirmModal();
-      window.open(waUrl, '_blank', 'noopener');
-    }
+  // Copia silenciosa a Google Sheets y Correo
+  const URL_GOOGLE_SCRIPT = 'https://script.google.com/macros/s/AKfycbz9gvbmYHaoGBzLkV3nKaXm3ovdRTi_N8C2PJZgmYEpiaNzHAV8S04iMFfP44DEqtBL/exec';
+  const resumenProductos = state.cart.map(item => {
+    const p = PRODUCTOS.find(x => x.id === item.id);
+    const det = [item.colorName, item.variant].filter(Boolean).join(' · ');
+    return p ? `${item.cantidad}x ${p.nombre}${det ? ` (${det})` : ''}` : '';
+  }).filter(Boolean).join(' | ');
+
+  fetch(URL_GOOGLE_SCRIPT, {
+    method: 'POST',
+    mode: 'no-cors',
+    keepalive: true,
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify({
+      cliente: name,
+      entrega: delivery,
+      direccion: address,
+      pago: payment,
+      productos: resumenProductos,
+      subtotal: formatUSD(all.subtotalRegular),
+      descuentos: formatUSD(all.ahorroTotal),
+      total: formatUSD(all.totalFinal),
+      nota: note,
+      mensajeCompleto: msg
+    })
+  }).catch(() => {});
+
+  document.getElementById('waPreviewText').textContent = msg;
+  document.getElementById('reopenWaLink').href = waUrl;
+  closeCart();
+  openConfirmModal();
+  window.open(waUrl, '_blank', 'noopener');
+}
 
     // =========================================================
     // 8. MODALES, TOAST Y EVENTOS
