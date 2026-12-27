@@ -376,6 +376,19 @@
       border-radius: 18px;
       pointer-events: none;
     }
+  /* PEGA ESTO JUSTO AQUÍ DEBAJO */
+    .hero-panel::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: url('Images/Pulserapng.png');
+      background-repeat: no-repeat;
+      background-position: center center;
+      background-size: 480px auto;
+      opacity: 0.40;
+      pointer-events: none;
+      z-index: 0;
+    }
 
     .hero-copy {
       position: relative;
@@ -2086,7 +2099,33 @@
       .footer-inner { flex-direction: column; align-items: flex-start; }
       .footer-links { text-align: left; }
     }
-  </style>
+  /* Transición suave para que el cambio de color no sea brusco */
+    body, header, .hero-panel {
+      transition: background-color 0.35s ease, background 0.35s ease;
+    }
+
+    /* Fondo de pantalla SOLO cuando está activo "Colección Urban" */
+    body.modo-urban {
+      background-color: #9ce5e0; /* Menta */
+    }
+
+    /* Opcional: acompaña el color en la barra superior */
+    body.modo-urban header {
+      background: rgba(230, 236, 240, 0.94);
+    }
+
+    /* Opcional: oculta la pulsera de fondo cuando estás en Urban */
+    body.modo-urban .hero-panel::before {
+      opacity: 0;
+    
+    }
+
+    /* Cambia el fondo del recuadro a #9ce5e0 cuando está seleccionado Combo Urban */
+    .pack-panel.is-urban {
+      background: #98d2f9;
+      border-color: ##369fef; /* Opcional: suaviza el borde para que combine con el tono */
+    }
+    </style>
 </head>
 <body>
 
@@ -4410,6 +4449,7 @@
       const activePack = all[state.packTab];
       const panel = document.getElementById('packPanel');
       panel.classList.toggle('is-unlocked', activePack.unlocked);
+      panel.classList.toggle('is-urban', state.packTab === 'urban'); // 👈 AGREGA ESTA LÍNEA
 
       document.getElementById('packTabJoyeria').classList.toggle('active', state.packTab === 'joyeria');
       document.getElementById('packTabUrban').classList.toggle('active', state.packTab === 'urban');
@@ -4980,6 +5020,9 @@
       if (col === 'joyeria' || col === 'urban') {
         state.packTab = col;
       }
+      // 👇 AGREGA ESTA LÍNEA: activa la clase solo cuando estás en "urban"
+      document.body.classList.toggle('modo-urban', col === 'urban');
+
       document.querySelectorAll('.col-tab').forEach(btn => {
         btn.classList.toggle('active', btn.dataset.collection === col);
       });
